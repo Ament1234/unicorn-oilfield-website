@@ -34,10 +34,10 @@ function Reveal({ children, delay = 0, direction = 'up', className = '' }) {
   const ref = useRef(null)
   const inView = useInView(ref, { once: true, margin: '-60px' })
   const variants = {
-    up:    { hidden: { opacity: 0, y: 40 },  visible: { opacity: 1, y: 0 } },
-    left:  { hidden: { opacity: 0, x: -40 }, visible: { opacity: 1, x: 0 } },
-    right: { hidden: { opacity: 0, x: 40 },  visible: { opacity: 1, x: 0 } },
-    fade:  { hidden: { opacity: 0 },          visible: { opacity: 1 } },
+    up: { hidden: { opacity: 0, y: 40 }, visible: { opacity: 1, y: 0 } },
+    left: { hidden: { opacity: 0, x: -40 }, visible: { opacity: 1, x: 0 } },
+    right: { hidden: { opacity: 0, x: 40 }, visible: { opacity: 1, x: 0 } },
+    fade: { hidden: { opacity: 0 }, visible: { opacity: 1 } },
   }
   return (
     <motion.div ref={ref} variants={variants[direction]} initial="hidden"
@@ -54,17 +54,17 @@ function Reveal({ children, delay = 0, direction = 'up', className = '' }) {
 ══════════════════════════════════════════ */
 function Hero() {
   const { scrollY } = useScroll()
-  const y       = useTransform(scrollY, [0, 600], [0, 120])
+  const y = useTransform(scrollY, [0, 600], [0, 120])
   const opacity = useTransform(scrollY, [0, 400], [1, 0])
 
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden">
       <motion.div style={{ y }} className="absolute inset-0 scale-110">
         <div className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url('https://images.unsplash.com/photo-1565688534245-05d6b5be184a?w=1920&q=90')" }} />
+          style={{ backgroundImage: "url('/hero-oilfield.jpg')" }} />
       </motion.div>
-      <div className="absolute inset-0 bg-gradient-to-r from-navy-dark/98 via-navy/92 to-navy/70" />
-      <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/80 via-transparent to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-r from-navy-dark/95 via-navy/80 to-navy-dark/45" />
+      <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/90 via-navy/30 to-transparent" />
       <div className="absolute inset-0 opacity-[0.03]"
         style={{ backgroundImage: 'linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px)', backgroundSize: '80px 80px' }} />
       <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-transparent via-orange to-transparent" />
@@ -173,9 +173,9 @@ function Hero() {
             className="mt-12 sm:mt-20 grid grid-cols-2 md:grid-cols-4 gap-px bg-white/10 rounded-2xl overflow-hidden border border-white/10">
             {[
               { value: 2020, suffix: '', label: 'Year Founded' },
-              { value: 5,    suffix: '+', label: 'Core Services' },
-              { value: 4,    suffix: '', label: 'Industries Served' },
-              { value: 100,  suffix: '%', label: 'Safety Focused' },
+              { value: 5, suffix: '+', label: 'Core Services' },
+              { value: 4, suffix: '', label: 'Industries Served' },
+              { value: 100, suffix: '%', label: 'Safety Focused' },
             ].map((stat) => (
               <div key={stat.label} className="bg-white/5 backdrop-blur px-4 sm:px-8 py-5 sm:py-6 text-center hover:bg-white/10 transition-colors">
                 <div className="text-2xl sm:text-3xl font-black text-white font-display">
@@ -226,7 +226,7 @@ function CompanyIntro() {
               Based in the heart of Abu Dhabi's industrial zone, our vision is to expand throughout the UAE, GCC, and international markets — delivering dependable industrial solutions built on expertise, safety, and trust.
             </p>
             <div className="grid grid-cols-1 xs:grid-cols-2 gap-3 mb-8 sm:mb-10">
-              {['Safety-First Culture','Technical Excellence','Reliable Partnership','Fast Mobilisation'].map((v) => (
+              {['Safety-First Culture', 'Technical Excellence', 'Reliable Partnership', 'Fast Mobilisation'].map((v) => (
                 <div key={v} className="flex items-center gap-3 p-3 bg-gray-light rounded-lg">
                   <div className="w-6 h-6 sm:w-7 sm:h-7 bg-orange/15 rounded-full flex items-center justify-center shrink-0">
                     <CheckCircle2 size={13} className="text-orange" />
@@ -282,8 +282,8 @@ function CompanyIntro() {
 ══════════════════════════════════════════ */
 function ServiceTicker() {
   const items = [
-    'Controlled Bolt Torquing','Bolt Tensioning','Pneumatic Cold Cutting',
-    'Flange Management','Hydrotest Services','Industrial Equipment Supply',
+    'Controlled Bolt Torquing', 'Bolt Tensioning', 'Pneumatic Cold Cutting',
+    'Flange Management', 'Hydrotest Services', 'Industrial Equipment Supply',
   ]
   const doubled = [...items, ...items]
   return (
@@ -361,12 +361,12 @@ function ServicesSection() {
 ══════════════════════════════════════════ */
 function WhyChoose() {
   const features = [
-    { icon: Users,        title: 'Experienced Technicians', desc: 'Skilled technicians with hands-on experience in critical Oil & Gas and industrial applications.' },
-    { icon: Wrench,       title: 'Advanced Equipment',      desc: 'Specialized hydraulic equipment, calibrated tools, pumps, hoses, and industrial accessories.' },
-    { icon: ShieldCheck,  title: 'Safety First',            desc: 'Strong focus on safe work execution, approved procedures, and site HSE requirements.' },
-    { icon: CheckCircle2, title: 'Quality & Reliability',   desc: 'Consistent, high-quality service delivery that meets the most demanding industrial standards.' },
-    { icon: Clock,        title: 'Fast Mobilisation',       desc: 'Flexible manpower and equipment mobilisation for maintenance, shutdowns, and project scopes.' },
-    { icon: FileText,     title: 'Technical Documentation', desc: 'Full records including equipment details, calibration certificates, and service completion reports.' },
+    { icon: Users, title: 'Experienced Technicians', desc: 'Skilled technicians with hands-on experience in critical Oil & Gas and industrial applications.' },
+    { icon: Wrench, title: 'Advanced Equipment', desc: 'Specialized hydraulic equipment, calibrated tools, pumps, hoses, and industrial accessories.' },
+    { icon: ShieldCheck, title: 'Safety First', desc: 'Strong focus on safe work execution, approved procedures, and site HSE requirements.' },
+    { icon: CheckCircle2, title: 'Quality & Reliability', desc: 'Consistent, high-quality service delivery that meets the most demanding industrial standards.' },
+    { icon: Clock, title: 'Fast Mobilisation', desc: 'Flexible manpower and equipment mobilisation for maintenance, shutdowns, and project scopes.' },
+    { icon: FileText, title: 'Technical Documentation', desc: 'Full records including equipment details, calibration certificates, and service completion reports.' },
   ]
 
   return (
@@ -419,10 +419,10 @@ function WhyChoose() {
 ══════════════════════════════════════════ */
 function IndustriesSection() {
   const industries = [
-    { title: 'Energy &\nHydrocarbons',       sub: 'Oil & Gas · Petrochemical · Terminals',  image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=80' },
-    { title: 'Power\nGeneration',             sub: 'Plants · Utilities · Gas Grids',          image: 'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=700&q=80' },
-    { title: 'Heavy Marine\n& Infrastructure',sub: 'Shipbuilding · Dry Docks · Fabrication', image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=700&q=80' },
-    { title: 'Process\nIndustries',           sub: 'Fertilizer · Food · Manufacturing',      image: 'https://images.unsplash.com/photo-1565688534245-05d6b5be184a?w=700&q=80' },
+    { title: 'Energy &\nHydrocarbons', sub: 'Oil & Gas · Petrochemical · Terminals', image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=80' },
+    { title: 'Power\nGeneration', sub: 'Plants · Utilities · Gas Grids', image: 'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=700&q=80' },
+    { title: 'Heavy Marine\n& Infrastructure', sub: 'Shipbuilding · Dry Docks · Fabrication', image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=700&q=80' },
+    { title: 'Process\nIndustries', sub: 'Fertilizer · Food · Manufacturing', image: 'https://images.unsplash.com/photo-1565688534245-05d6b5be184a?w=700&q=80' },
   ]
   return (
     <section className="bg-gray-light py-16 sm:py-24 lg:py-28 px-4 sm:px-6">
