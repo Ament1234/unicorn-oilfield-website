@@ -49,10 +49,13 @@ export default function Footer() {
 
           {/* Company info */}
           <div className="sm:col-span-2 lg:col-span-1">
-            <div className="mb-4">
-              <div className="text-orange font-bold text-2xl tracking-tight font-display">UNICORN</div>
-              <div className="text-white/50 text-xs tracking-widest uppercase">Oilfield Equipment Sales &amp; Services</div>
-            </div>
+            <Link to="/" className="inline-block mb-4">
+              <img
+                src="/logo-white.png"
+                alt="Unicorn Oilfield Equipment Sales & Services LLC"
+                className="h-10 sm:h-12 w-auto object-contain"
+              />
+            </Link>
             <p className="text-white/60 text-sm leading-relaxed mb-5">
               Delivering reliable, safe, and precision-driven industrial solutions for the Oil &amp; Gas, Energy, Petrochemical, and Industrial sectors since 2020.
             </p>

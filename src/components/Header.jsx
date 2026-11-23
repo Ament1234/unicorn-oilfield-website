@@ -60,11 +60,12 @@ export default function Header() {
         <div className="flex items-center justify-between h-16 sm:h-20">
 
           {/* ── Logo ── */}
-          <Link to="/" className="flex items-center gap-2 group shrink-0">
-            <div className="flex flex-col leading-none">
-              <span className="text-orange font-bold text-lg sm:text-xl tracking-tight font-display">UNICORN</span>
-              <span className="text-white text-[10px] sm:text-xs tracking-widest uppercase font-light">Oilfield Equipment</span>
-            </div>
+          <Link to="/" className="flex items-center group shrink-0 py-1">
+            <img
+              src="/logo-white.png"
+              alt="Unicorn Oilfield Equipment Sales & Services"
+              className="h-10 sm:h-12 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+            />
           </Link>
 
           {/* ── Desktop Nav ── */}
