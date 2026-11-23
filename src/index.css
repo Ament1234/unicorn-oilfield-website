@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply font-sans text-dark antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-orange text-white px-8 py-3 rounded font-semibold text-sm uppercase tracking-wider transition-all duration-300 hover:bg-orange-dark hover:shadow-lg hover:-translate-y-0.5 inline-flex items-center gap-2;
+  }
+  
+  .btn-outline {
+    @apply border-2 border-white text-white px-8 py-3 rounded font-semibold text-sm uppercase tracking-wider transition-all duration-300 hover:bg-white hover:text-navy inline-flex items-center gap-2;
+  }
+
+  .btn-outline-orange {
+    @apply border-2 border-orange text-orange px-8 py-3 rounded font-semibold text-sm uppercase tracking-wider transition-all duration-300 hover:bg-orange hover:text-white inline-flex items-center gap-2;
+  }
+
+  .section-padding {
+    @apply py-20 px-4;
+  }
+
+  .container-custom {
+    @apply max-w-7xl mx-auto;
+  }
+
+  .section-title {
+    @apply text-4xl md:text-5xl font-bold text-navy leading-tight;
+  }
+
+  .section-subtitle {
+    @apply text-gray-text text-lg mt-4 max-w-2xl;
+  }
+
+  .orange-line {
+    @apply block w-16 h-1 bg-orange mt-4 mb-6;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F4F6F8;
+}
+::-webkit-scrollbar-thumb {
+  background: #174B70;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #102B46;
+}
+
+/* Smooth image loading */
+img {
+  transition: opacity 0.3s ease;
+}
+
+/* Back to top button */
+.back-to-top {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 999;
+}
+
