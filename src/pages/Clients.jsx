@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useInView } from 'framer-motion'
-import { ArrowRight, Star, Building2 } from 'lucide-react'
+import { ArrowRight, Star, Building2, CheckCircle2 } from 'lucide-react'
 import SectionTitle from '../components/SectionTitle'
 import CTA from '../components/CTA'
 
@@ -33,35 +33,141 @@ function PageHero() {
 }
 
 function ClientsGrid() {
+  const clients = [
+    {
+      name: 'Target Engineering Construction Co.',
+      short: 'Target Engineering',
+      logo: '/clients/target.png',
+      sector: 'EPC & Industrial Construction',
+      desc: 'Leading single-source EPC contractor in the UAE & GCC, specializing in onshore and offshore oil & gas facilities.',
+    },
+    {
+      name: 'Jereh Group',
+      short: 'Jereh',
+      logo: '/clients/jereh.png',
+      sector: 'Oilfield Equipment & Engineering',
+      desc: 'Global leader in oil & gas equipment manufacturing, oilfield engineering services, and environmental management.',
+    },
+    {
+      name: 'Robt Stone (ME) LLC',
+      short: 'Robt Stone',
+      logo: '/clients/robt-stone.png',
+      sector: 'Oil & Gas EPC Contracting',
+      desc: 'Premier EPC contractor specialized in pipeline networks, mechanical engineering, and plant shutdowns across the UAE.',
+    },
+    {
+      name: 'Galfar Engineering & Contracting',
+      short: 'Galfar',
+      logo: '/clients/galfar.png',
+      sector: 'Infrastructure & Energy',
+      desc: 'One of the largest multi-disciplinary engineering and contracting organizations in the GCC region.',
+    },
+    {
+      name: 'OGASCO (Oil & Gas Construction Co.)',
+      short: 'OGASCO',
+      logo: '/clients/ogasco.png',
+      sector: 'Oil & Gas Services & Fabrication',
+      desc: 'Specialized contractor providing mechanical, fabrication, and oilfield maintenance services across the Emirates.',
+    },
+    {
+      name: 'Archirodon',
+      short: 'Archirodon',
+      logo: '/clients/archirodon.png',
+      sector: 'Marine & Industrial Contracting',
+      desc: 'International contracting company renowned for major marine infrastructure, jetties, energy ports, and heavy civil engineering.',
+    },
+    {
+      name: 'Arabian Construction Co. (ACC)',
+      short: 'ACC',
+      logo: '/clients/acc.png',
+      sector: 'Major Industrial & EPC Contracting',
+      desc: 'Renowned construction group delivering mega industrial facilities, commercial projects, and energy infrastructure.',
+    },
+    {
+      name: 'Penta Global',
+      short: 'Penta Global',
+      logo: '/clients/penta-global.png',
+      sector: 'Piping & Mechanical Solutions',
+      desc: 'Global specialist in prefabrication, high-pressure piping spool fabrication, and plant installation projects.',
+    },
+    {
+      name: 'NMDC Energy / NPCC',
+      short: 'NMDC Energy',
+      logo: '/clients/nmdc.png',
+      sector: 'Offshore & Onshore Engineering',
+      desc: 'World-class EPC powerhouse delivering flagship offshore platforms, submarine pipelines, and energy infrastructure.',
+    },
+  ]
+
   return (
     <section className="section-padding bg-white">
       <div className="container-custom">
         <div className="text-center mb-10 sm:mb-14">
-          <SectionTitle tag="Our Clients" title="Building Trust Through Reliable Partnerships"
-            subtitle="We are committed to delivering dependable industrial solutions that earn the lasting trust of our clients across the Oil & Gas, Energy, and Industrial sectors." center />
+          <SectionTitle
+            tag="Our Clients"
+            title="Trusted by Premier EPC Contractors & Energy Leaders"
+            subtitle="Unicorn Oilfield is proud to partner with leading oilfield contractors, EPC majors, and industrial organizations across the UAE and the wider GCC region."
+            center
+          />
         </div>
-        <FadeIn>
-          <div className="bg-gray-light rounded-2xl border-2 border-dashed border-gray-200 p-10 sm:p-16 md:p-24 text-center mb-10 sm:mb-12">
-            <div className="w-16 h-16 sm:w-20 sm:h-20 bg-orange/10 rounded-full flex items-center justify-center mx-auto mb-5 sm:mb-6">
-              <Building2 size={30} className="text-orange" />
-            </div>
-            <h3 className="text-navy font-bold text-xl sm:text-2xl mb-3 sm:mb-4 font-display">Client Portfolio</h3>
-            <p className="text-gray-text text-sm sm:text-base max-w-lg mx-auto leading-relaxed mb-5 sm:mb-6">
-              This section is reserved for our client logos and partner branding. As Unicorn Oilfield continues to grow its client portfolio across the UAE and GCC, verified client logos will be prominently displayed here.
-            </p>
-            <div className="inline-flex items-center gap-2 bg-orange/10 border border-orange/30 rounded-lg px-4 sm:px-5 py-2.5 sm:py-3 text-orange text-xs sm:text-sm font-semibold">
-              <Star size={15} /> Client logos will be added upon confirmation
-            </div>
-          </div>
-        </FadeIn>
-        <FadeIn delay={0.1}>
-          <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3 sm:gap-4">
-            {Array.from({ length: 12 }).map((_, i) => (
-              <div key={i}
-                className="bg-gray-light rounded-xl border border-gray-200 h-16 sm:h-20 flex items-center justify-center hover:border-orange/40 hover:bg-orange/5 transition-all duration-300">
-                <Building2 size={20} className="text-gray-300" />
+
+        {/* Client Cards Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-14 sm:mb-16">
+          {clients.map((c, i) => (
+            <FadeIn key={c.name} delay={Math.min(i * 0.06, 0.3)}>
+              <div className="group bg-white rounded-2xl border border-gray-100 hover:border-orange/30 p-6 sm:p-8 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between h-full">
+                <div>
+                  <div className="h-20 sm:h-24 bg-gray-50 rounded-xl p-4 flex items-center justify-center mb-6 group-hover:bg-white group-hover:border group-hover:border-orange/20 transition-all duration-300">
+                    <img
+                      src={c.logo}
+                      alt={c.name}
+                      className="max-h-14 sm:max-h-16 max-w-full object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300"
+                      loading="lazy"
+                    />
+                  </div>
+                  <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-orange bg-orange/10 px-2.5 py-1 rounded mb-2.5">
+                    {c.sector}
+                  </span>
+                  <h3 className="text-navy font-bold text-lg mb-2 font-display">
+                    {c.name}
+                  </h3>
+                  <p className="text-gray-text text-xs sm:text-sm leading-relaxed">
+                    {c.desc}
+                  </p>
+                </div>
+                <div className="pt-4 mt-5 border-t border-gray-100 flex items-center justify-between text-xs text-gray-400">
+                  <span className="flex items-center gap-1.5 text-navy font-medium">
+                    <CheckCircle2 size={14} className="text-green-600" /> Verified Client Partner
+                  </span>
+                  <span className="text-orange font-semibold">UAE &amp; GCC</span>
+                </div>
               </div>
-            ))}
+            </FadeIn>
+          ))}
+        </div>
+
+        {/* Bottom Banner Image / Overview */}
+        <FadeIn delay={0.2}>
+          <div className="relative rounded-2xl overflow-hidden bg-navy-dark text-white p-8 sm:p-12 text-center">
+            <div className="max-w-2xl mx-auto">
+              <span className="text-orange text-xs font-bold uppercase tracking-[0.25em] mb-3 block">
+                Partner With Unicorn
+              </span>
+              <h3 className="text-2xl sm:text-3xl font-bold font-display mb-4">
+                Ready to Collaborate on Your Next Major Project?
+              </h3>
+              <p className="text-white/70 text-sm sm:text-base leading-relaxed mb-6">
+                Discover how our specialized industrial bolting, cold cutting, flange management, and hydrotest services can bring precision, safety, and operational excellence to your sites.
+              </p>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <Link to="/contact" className="btn-primary text-sm w-full sm:w-auto">
+                  Request a Quote <ArrowRight size={15} />
+                </Link>
+                <Link to="/services" className="btn-outline-white text-sm w-full sm:w-auto">
+                  Explore Services
+                </Link>
+              </div>
+            </div>
           </div>
         </FadeIn>
       </div>

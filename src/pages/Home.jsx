@@ -510,34 +510,61 @@ function MissionVision() {
 }
 
 /* ══════════════════════════════════════════
-   CLIENTS PLACEHOLDER
+   CLIENTS SECTION
 ══════════════════════════════════════════ */
 function ClientsSection() {
+  const clients = [
+    { name: 'Target Engineering', logo: '/clients/target.png' },
+    { name: 'Jereh Group', logo: '/clients/jereh.png' },
+    { name: 'Robt Stone (ME)', logo: '/clients/robt-stone.png' },
+    { name: 'Galfar Engineering', logo: '/clients/galfar.png' },
+    { name: 'OGASCO', logo: '/clients/ogasco.png' },
+    { name: 'Archirodon', logo: '/clients/archirodon.png' },
+    { name: 'ACC Construction', logo: '/clients/acc.png' },
+    { name: 'Penta Global', logo: '/clients/penta-global.png' },
+    { name: 'NMDC Energy', logo: '/clients/nmdc.png' },
+  ]
+
   return (
     <section className="bg-white py-16 sm:py-24 lg:py-28 px-4 sm:px-6">
       <div className="max-w-7xl mx-auto">
         <Reveal className="text-center mb-10 sm:mb-14">
-          <span className="text-orange text-xs font-bold uppercase tracking-[0.25em] mb-4 block">Our Partners</span>
+          <span className="text-orange text-xs font-bold uppercase tracking-[0.25em] mb-4 block">Our Valued Clients</span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-navy font-display mb-4">
-            Building Trust Through<br />Reliable Partnerships
+            Trusted by Industry<br />Leaders &amp; EPC Giants
           </h2>
           <div className="w-16 h-1 bg-orange mx-auto mb-5" />
           <p className="text-gray-text text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
-            We build long-term relationships with our clients across the UAE, GCC, and international markets based on trust, quality, and dependable performance.
+            Delivering precision engineering, bolting solutions, and specialized technical services to leading contractors and energy operators across the UAE and GCC.
           </p>
         </Reveal>
-        <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3 sm:gap-4 mb-8 sm:mb-10">
-          {Array.from({ length: 12 }).map((_, i) => (
-            <Reveal key={i} delay={Math.min(i * 0.04, 0.3)}>
-              <div className="h-16 sm:h-20 rounded-xl border-2 border-dashed border-gray-200 flex items-center justify-center hover:border-orange/40 hover:bg-orange/5 transition-all duration-300 group">
-                <Factory size={20} className="text-gray-200 group-hover:text-orange/40 transition-colors" />
+
+        {/* Client Logos Grid */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6 mb-10 sm:mb-12">
+          {clients.map((c, i) => (
+            <Reveal key={c.name} delay={Math.min(i * 0.05, 0.25)}>
+              <div className="group bg-white rounded-xl border border-gray-100 hover:border-orange/30 shadow-sm hover:shadow-xl hover:-translate-y-1 p-5 sm:p-6 h-28 sm:h-32 flex items-center justify-center transition-all duration-300">
+                <img
+                  src={c.logo}
+                  alt={c.name}
+                  className="max-h-14 sm:max-h-16 max-w-full object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300"
+                  loading="lazy"
+                />
               </div>
             </Reveal>
           ))}
+          {/* Partnership callout card */}
+          <Reveal delay={0.25}>
+            <div className="bg-navy rounded-xl p-5 sm:p-6 h-28 sm:h-32 flex flex-col items-center justify-center text-center transition-all duration-300">
+              <span className="text-orange font-bold text-xs uppercase tracking-widest mb-1 font-display">Grow With Us</span>
+              <p className="text-white text-xs font-medium">Join Our Valued Partners</p>
+            </div>
+          </Reveal>
         </div>
+
         <div className="text-center">
           <Link to="/clients" className="btn-outline-orange text-sm w-full sm:w-auto">
-            View Clients Page <ArrowRight size={15} />
+            View All Clients &amp; Partners <ArrowRight size={15} />
           </Link>
         </div>
       </div>
