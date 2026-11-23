@@ -7,76 +7,124 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* prevent horizontal overflow globally */
+    overflow-x: hidden;
   }
-  
+
   body {
     @apply font-sans text-dark antialiased;
+    overflow-x: hidden;
   }
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-display;
   }
+
+  * {
+    box-sizing: border-box;
+  }
 }
 
 @layer components {
+  /* ── Buttons ─────────────────────────────────── */
   .btn-primary {
-    @apply bg-orange text-white px-8 py-3 rounded font-semibold text-sm uppercase tracking-wider transition-all duration-300 hover:bg-orange-dark hover:shadow-lg hover:-translate-y-0.5 inline-flex items-center gap-2;
+    @apply bg-orange text-white px-6 py-3 rounded font-semibold text-sm uppercase tracking-wider
+           transition-all duration-300 hover:bg-orange-dark hover:shadow-lg hover:-translate-y-0.5
+           inline-flex items-center justify-center gap-2 whitespace-nowrap;
   }
-  
+
   .btn-outline {
-    @apply border-2 border-white text-white px-8 py-3 rounded font-semibold text-sm uppercase tracking-wider transition-all duration-300 hover:bg-white hover:text-navy inline-flex items-center gap-2;
+    @apply border-2 border-white text-white px-6 py-3 rounded font-semibold text-sm uppercase tracking-wider
+           transition-all duration-300 hover:bg-white hover:text-navy
+           inline-flex items-center justify-center gap-2 whitespace-nowrap;
   }
 
   .btn-outline-orange {
-    @apply border-2 border-orange text-orange px-8 py-3 rounded font-semibold text-sm uppercase tracking-wider transition-all duration-300 hover:bg-orange hover:text-white inline-flex items-center gap-2;
+    @apply border-2 border-orange text-orange px-6 py-3 rounded font-semibold text-sm uppercase tracking-wider
+           transition-all duration-300 hover:bg-orange hover:text-white
+           inline-flex items-center justify-center gap-2 whitespace-nowrap;
   }
 
+  /* ── Layout helpers ──────────────────────────── */
   .section-padding {
-    @apply py-20 px-4;
+    @apply py-16 md:py-20 px-4 sm:px-6;
   }
 
   .container-custom {
-    @apply max-w-7xl mx-auto;
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
   }
 
+  /* ── Typography ──────────────────────────────── */
   .section-title {
-    @apply text-4xl md:text-5xl font-bold text-navy leading-tight;
+    @apply text-3xl sm:text-4xl md:text-5xl font-bold text-navy leading-tight;
   }
 
   .section-subtitle {
-    @apply text-gray-text text-lg mt-4 max-w-2xl;
+    @apply text-gray-text text-base md:text-lg mt-4 max-w-2xl;
   }
 
   .orange-line {
     @apply block w-16 h-1 bg-orange mt-4 mb-6;
   }
+
+  /* ── Page hero shared ────────────────────────── */
+  .page-hero {
+    @apply relative pt-28 sm:pt-32 pb-16 sm:pb-24 overflow-hidden;
+  }
+
+  .page-hero h1 {
+    @apply text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-5 font-display leading-tight;
+  }
+
+  .page-hero p {
+    @apply text-white/70 text-base sm:text-lg md:text-xl max-w-2xl leading-relaxed;
+  }
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: #F4F6F8;
-}
-::-webkit-scrollbar-thumb {
-  background: #174B70;
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #102B46;
-}
+/* ── Scrollbar ───────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #F4F6F8; }
+::-webkit-scrollbar-thumb { background: #174B70; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #102B46; }
 
-/* Smooth image loading */
+/* ── Images ──────────────────────────────────────── */
 img {
   transition: opacity 0.3s ease;
+  max-width: 100%;
 }
 
-/* Back to top button */
-.back-to-top {
-  position: fixed;
-  bottom: 2rem;
-  right: 2rem;
-  z-index: 999;
+/* ── Prevent overflow on small screens ───────────── */
+section, header, footer, div {
+  max-width: 100vw;
 }
 
+/* ── Mobile nav scroll lock ──────────────────────── */
+body.nav-open {
+  overflow: hidden;
+}
+
+/* ── Ticker / horizontal scroll strip ───────────── */
+.ticker-wrap {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* ── Fix floating cards not to bleed off-screen ─── */
+@media (max-width: 640px) {
+  .floating-card {
+    display: none;
+  }
+}
+
+/* ── Responsive table / grid helpers ─────────────── */
+.responsive-grid-2 {
+  @apply grid grid-cols-1 sm:grid-cols-2;
+}
+
+.responsive-grid-3 {
+  @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3;
+}
+
+.responsive-grid-4 {
+  @apply grid grid-cols-2 md:grid-cols-4;
+}

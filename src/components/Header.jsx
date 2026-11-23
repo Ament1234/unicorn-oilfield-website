@@ -11,10 +11,10 @@ const navLinks = [
     path: '/services',
     dropdown: [
       { label: 'Controlled Bolt Torquing', path: '/services#bolt-torquing' },
-      { label: 'Bolt Tensioning', path: '/services#bolt-tensioning' },
-      { label: 'Pneumatic Cold Cutting', path: '/services#cold-cutting' },
-      { label: 'Flange Management', path: '/services#flange-management' },
-      { label: 'Hydrotest Services', path: '/services#hydrotest' },
+      { label: 'Bolt Tensioning',          path: '/services#bolt-tensioning' },
+      { label: 'Pneumatic Cold Cutting',   path: '/services#cold-cutting' },
+      { label: 'Flange Management',        path: '/services#flange-management' },
+      { label: 'Hydrotest Services',       path: '/services#hydrotest' },
     ],
   },
   { label: 'Industries', path: '/industries' },
@@ -23,22 +23,30 @@ const navLinks = [
 ]
 
 export default function Header() {
-  const [scrolled, setScrolled] = useState(false)
-  const [mobileOpen, setMobileOpen] = useState(false)
+  const [scrolled,     setScrolled]     = useState(false)
+  const [mobileOpen,   setMobileOpen]   = useState(false)
   const [dropdownOpen, setDropdownOpen] = useState(false)
   const location = useLocation()
   const isHome = location.pathname === '/'
 
+  /* scroll detection */
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60)
     window.addEventListener('scroll', onScroll)
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  /* close menu on route change */
   useEffect(() => {
     setMobileOpen(false)
     setDropdownOpen(false)
   }, [location])
+
+  /* lock body scroll when mobile nav is open */
+  useEffect(() => {
+    document.body.classList.toggle('nav-open', mobileOpen)
+    return () => document.body.classList.remove('nav-open')
+  }, [mobileOpen])
 
   const headerBg = scrolled
     ? 'bg-navy shadow-xl'
@@ -49,16 +57,17 @@ export default function Header() {
   return (
     <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${headerBg}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-          {/* Logo */}
-          <Link to="/" className="flex items-center gap-3 group">
+        <div className="flex items-center justify-between h-16 sm:h-20">
+
+          {/* ── Logo ── */}
+          <Link to="/" className="flex items-center gap-2 group shrink-0">
             <div className="flex flex-col leading-none">
-              <span className="text-orange font-bold text-xl tracking-tight font-display">UNICORN</span>
-              <span className="text-white text-xs tracking-widest uppercase font-light">Oilfield Equipment</span>
+              <span className="text-orange font-bold text-lg sm:text-xl tracking-tight font-display">UNICORN</span>
+              <span className="text-white text-[10px] sm:text-xs tracking-widest uppercase font-light">Oilfield Equipment</span>
             </div>
           </Link>
 
-          {/* Desktop Nav */}
+          {/* ── Desktop Nav ── */}
           <nav className="hidden lg:flex items-center gap-1">
             {navLinks.map((link) =>
               link.dropdown ? (
@@ -71,13 +80,13 @@ export default function Header() {
                   <NavLink
                     to={link.path}
                     className={({ isActive }) =>
-                      `flex items-center gap-1 px-4 py-2 text-sm font-medium rounded transition-colors duration-200 ${
+                      `flex items-center gap-1 px-3 xl:px-4 py-2 text-sm font-medium rounded transition-colors duration-200 ${
                         isActive ? 'text-orange' : 'text-white/90 hover:text-orange'
                       }`
                     }
                   >
                     {link.label}
-                    <ChevronDown size={14} className={`transition-transform ${dropdownOpen ? 'rotate-180' : ''}`} />
+                    <ChevronDown size={13} className={`transition-transform ${dropdownOpen ? 'rotate-180' : ''}`} />
                   </NavLink>
                   <AnimatePresence>
                     {dropdownOpen && (
@@ -86,7 +95,7 @@ export default function Header() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 8 }}
                         transition={{ duration: 0.2 }}
-                        className="absolute top-full left-0 mt-1 w-60 bg-white rounded-lg shadow-2xl border border-gray-100 overflow-hidden"
+                        className="absolute top-full left-0 mt-1 w-60 bg-white rounded-lg shadow-2xl border border-gray-100 overflow-hidden z-50"
                       >
                         {link.dropdown.map((item) => (
                           <Link
@@ -107,7 +116,7 @@ export default function Header() {
                   key={link.label}
                   to={link.path}
                   className={({ isActive }) =>
-                    `px-4 py-2 text-sm font-medium rounded transition-colors duration-200 ${
+                    `px-3 xl:px-4 py-2 text-sm font-medium rounded transition-colors duration-200 ${
                       isActive ? 'text-orange' : 'text-white/90 hover:text-orange'
                     }`
                   }
@@ -116,23 +125,24 @@ export default function Header() {
                 </NavLink>
               )
             )}
-            <Link to="/contact" className="ml-4 btn-primary text-xs py-2.5 px-5">
+            <Link to="/contact" className="ml-3 btn-primary text-xs py-2.5 px-4 xl:px-5">
               Request a Quote
             </Link>
           </nav>
 
-          {/* Mobile hamburger */}
+          {/* ── Hamburger ── */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="lg:hidden text-white p-2 rounded hover:bg-white/10 transition-colors"
-            aria-label="Toggle menu"
+            className="lg:hidden text-white p-2 rounded hover:bg-white/10 transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
+            aria-label="Toggle navigation menu"
+            aria-expanded={mobileOpen}
           >
-            {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+            {mobileOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Nav */}
+      {/* ── Mobile Nav Drawer ── */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -140,7 +150,7 @@ export default function Header() {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="lg:hidden overflow-hidden bg-navy-dark border-t border-white/10"
+            className="lg:hidden overflow-hidden bg-navy-dark border-t border-white/10 max-h-[calc(100vh-4rem)] overflow-y-auto"
           >
             <div className="px-4 py-4 space-y-1">
               {navLinks.map((link) =>
@@ -148,16 +158,16 @@ export default function Header() {
                   <div key={link.label}>
                     <NavLink
                       to={link.path}
-                      className="block px-3 py-2 text-white/90 font-medium text-sm hover:text-orange"
+                      className="block px-3 py-3 text-white/90 font-semibold text-base hover:text-orange"
                     >
                       {link.label}
                     </NavLink>
-                    <div className="pl-4 border-l-2 border-orange/30 ml-3 space-y-1">
+                    <div className="pl-4 border-l-2 border-orange/30 ml-3 space-y-0.5">
                       {link.dropdown.map((item) => (
                         <Link
                           key={item.label}
                           to={item.path}
-                          className="block px-3 py-1.5 text-white/70 text-xs hover:text-orange transition-colors"
+                          className="block px-3 py-2 text-white/70 text-sm hover:text-orange transition-colors"
                         >
                           {item.label}
                         </Link>
@@ -169,7 +179,7 @@ export default function Header() {
                     key={link.label}
                     to={link.path}
                     className={({ isActive }) =>
-                      `block px-3 py-2 text-sm font-medium rounded transition-colors ${
+                      `block px-3 py-3 text-base font-medium rounded transition-colors ${
                         isActive ? 'text-orange bg-white/5' : 'text-white/90 hover:text-orange hover:bg-white/5'
                       }`
                     }
@@ -178,8 +188,8 @@ export default function Header() {
                   </NavLink>
                 )
               )}
-              <div className="pt-3">
-                <Link to="/contact" className="btn-primary w-full justify-center text-xs">
+              <div className="pt-3 pb-2">
+                <Link to="/contact" className="btn-primary w-full text-sm py-3">
                   Request a Quote
                 </Link>
               </div>
@@ -190,4 +200,3 @@ export default function Header() {
     </header>
   )
 }
-

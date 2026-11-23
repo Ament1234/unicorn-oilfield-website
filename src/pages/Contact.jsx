@@ -1,19 +1,19 @@
 import { useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
-import { Phone, Mail, MapPin, Globe, Send, CheckCircle2, AlertCircle } from 'lucide-react'
+import emailjs from '@emailjs/browser'
+import { Phone, Mail, MapPin, Globe, Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react'
 import SectionTitle from '../components/SectionTitle'
+
+const EMAILJS_SERVICE_ID  = import.meta.env.VITE_EMAILJS_SERVICE_ID  || 'YOUR_SERVICE_ID'
+const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'YOUR_TEMPLATE_ID'
+const EMAILJS_PUBLIC_KEY  = import.meta.env.VITE_EMAILJS_PUBLIC_KEY  || 'YOUR_PUBLIC_KEY'
 
 function FadeIn({ children, delay = 0, className = '' }) {
   const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-80px' })
+  const inView = useInView(ref, { once: true, margin: '-60px' })
   return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 28 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.65, delay }}
-      className={className}
-    >
+    <motion.div ref={ref} initial={{ opacity: 0, y: 28 }} animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.65, delay }} className={className}>
       {children}
     </motion.div>
   )
@@ -21,121 +21,101 @@ function FadeIn({ children, delay = 0, className = '' }) {
 
 function PageHero() {
   return (
-    <section className="relative pt-32 pb-24 overflow-hidden">
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: "url('https://images.unsplash.com/photo-1565688534245-05d6b5be184a?w=1600&q=80')" }}
-      />
+    <section className="page-hero">
+      <div className="absolute inset-0 bg-cover bg-center"
+        style={{ backgroundImage: "url('https://images.unsplash.com/photo-1565688534245-05d6b5be184a?w=1600&q=80')" }} />
       <div className="absolute inset-0 bg-navy/88" />
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <span className="inline-block text-orange text-xs font-bold uppercase tracking-[0.2em] mb-4">
-          Contact Us
-        </span>
-        <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 font-display">
-          Let's Discuss Your Next Project
-        </h1>
-        <span className="block w-16 h-1 bg-orange mb-6" />
-        <p className="text-white/70 text-xl max-w-2xl leading-relaxed">
-          Contact our team for industrial service enquiries, technical support, and project requirements.
-        </p>
+        <span className="inline-block text-orange text-xs font-bold uppercase tracking-[0.2em] mb-3 sm:mb-4">Contact Us</span>
+        <h1>Let's Discuss Your Next Project</h1>
+        <span className="block w-16 h-1 bg-orange mb-5 sm:mb-6" />
+        <p>Contact our team for industrial service enquiries, technical support, and project requirements.</p>
       </div>
     </section>
   )
 }
 
 function ContactSection() {
-  const [form, setForm] = useState({
-    name: '',
-    company: '',
-    email: '',
-    phone: '',
-    service: '',
-    message: '',
-  })
+  const formRef = useRef(null)
+  const [form, setForm]     = useState({ name:'', company:'', email:'', phone:'', service:'', message:'' })
   const [errors, setErrors] = useState({})
-  const [submitted, setSubmitted] = useState(false)
+  const [status, setStatus] = useState('idle')
+  const [errorMsg, setErrorMsg] = useState('')
 
   const serviceOptions = [
-    'Controlled Bolt Torquing',
-    'Bolt Tensioning',
-    'Pneumatic Cold Cutting',
-    'Flange Management',
-    'Hydrotest Services',
-    'General Enquiry',
-    'Equipment Supply',
-    'Other',
+    'Controlled Bolt Torquing','Bolt Tensioning','Pneumatic Cold Cutting',
+    'Flange Management','Hydrotest Services','General Enquiry','Equipment Supply','Other',
   ]
 
   const validate = () => {
-    const newErrors = {}
-    if (!form.name.trim()) newErrors.name = 'Full name is required'
-    if (!form.email.trim()) newErrors.email = 'Email address is required'
-    else if (!/\S+@\S+\.\S+/.test(form.email)) newErrors.email = 'Enter a valid email address'
-    if (!form.message.trim()) newErrors.message = 'Please enter your message'
-    return newErrors
+    const e = {}
+    if (!form.name.trim())    e.name    = 'Full name is required'
+    if (!form.email.trim())   e.email   = 'Email address is required'
+    else if (!/\S+@\S+\.\S+/.test(form.email)) e.email = 'Enter a valid email address'
+    if (!form.message.trim()) e.message = 'Please enter your message'
+    return e
   }
 
   const handleChange = (e) => {
     const { name, value } = e.target
-    setForm((prev) => ({ ...prev, [name]: value }))
-    if (errors[name]) setErrors((prev) => ({ ...prev, [name]: '' }))
+    setForm(prev => ({ ...prev, [name]: value }))
+    if (errors[name]) setErrors(prev => ({ ...prev, [name]: '' }))
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
     const validationErrors = validate()
-    if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors)
-      return
+    if (Object.keys(validationErrors).length > 0) { setErrors(validationErrors); return }
+    setStatus('sending'); setErrorMsg('')
+    try {
+      await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+        from_name: form.name, company: form.company || 'N/A',
+        reply_to: form.email, phone: form.phone || 'N/A',
+        service: form.service || 'General Enquiry', message: form.message,
+        to_email: 'instgramfor28@gmail.com',
+      }, EMAILJS_PUBLIC_KEY)
+      setStatus('success')
+      setForm({ name:'', company:'', email:'', phone:'', service:'', message:'' })
+    } catch (err) {
+      console.error('EmailJS error:', err)
+      setStatus('error')
+      setErrorMsg(err?.text || 'Something went wrong. Please try again or call us directly.')
     }
-
-    const subject = encodeURIComponent(`Enquiry from ${form.name} – ${form.service || 'General'} | Unicorn Oilfield Website`)
-    const body = encodeURIComponent(
-      `Dear Unicorn Oilfield Team,\n\n` +
-      `Full Name: ${form.name}\n` +
-      `Company: ${form.company || 'N/A'}\n` +
-      `Email: ${form.email}\n` +
-      `Phone: ${form.phone || 'N/A'}\n` +
-      `Service Required: ${form.service || 'General Enquiry'}\n\n` +
-      `Message:\n${form.message}\n\n` +
-      `---\nSent from Unicorn Oilfield Website Contact Form`
-    )
-    window.location.href = `mailto:instgramfor28@gmail.com?subject=${subject}&body=${body}`
-    setSubmitted(true)
   }
 
   const inputClass = (field) =>
-    `w-full px-4 py-3 rounded-lg border text-sm text-dark placeholder-gray-text bg-white transition-colors focus:outline-none focus:ring-2 focus:ring-orange/40 focus:border-orange ${
+    `w-full px-3 sm:px-4 py-3 rounded-lg border text-sm text-dark placeholder-gray-text bg-white transition-colors focus:outline-none focus:ring-2 focus:ring-orange/40 focus:border-orange ${
       errors[field] ? 'border-red-400 bg-red-50' : 'border-gray-200 hover:border-orange/40'
     }`
 
   return (
     <section className="section-padding bg-white">
       <div className="container-custom">
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-14">
-          {/* Contact Details */}
-          <div className="lg:col-span-2">
+        {/* Stack on mobile: contact info first, then form */}
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-14">
+
+          {/* ── Contact Details ── */}
+          <div className="lg:col-span-2 order-1">
             <FadeIn>
               <SectionTitle tag="Reach Us" title="Contact Information" />
-              <div className="space-y-6 mt-6">
-                <div className="flex gap-4">
-                  <div className="w-12 h-12 bg-orange/10 rounded-xl flex items-center justify-center shrink-0">
-                    <MapPin size={22} className="text-orange" />
+              <div className="space-y-5 sm:space-y-6 mt-5 sm:mt-6">
+                <div className="flex gap-3 sm:gap-4">
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-orange/10 rounded-xl flex items-center justify-center shrink-0">
+                    <MapPin size={20} className="text-orange" />
                   </div>
                   <div>
                     <div className="text-dark font-semibold text-sm mb-1">Office Address</div>
-                    <p className="text-gray-text text-sm leading-relaxed">
-                      Unicorn Oilfield Equipment Sales & Services LLC<br />
+                    <p className="text-gray-text text-xs sm:text-sm leading-relaxed">
+                      Unicorn Oilfield Equipment Sales &amp; Services LLC<br />
                       P.O. Box: 778207, 27/A14, Plot-27A14,<br />
                       Mussafah South ICAD III,<br />
                       Industrial Area, Abu Dhabi, UAE
                     </p>
                   </div>
                 </div>
-
-                <div className="flex gap-4">
-                  <div className="w-12 h-12 bg-orange/10 rounded-xl flex items-center justify-center shrink-0">
-                    <Phone size={22} className="text-orange" />
+                <div className="flex gap-3 sm:gap-4">
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-orange/10 rounded-xl flex items-center justify-center shrink-0">
+                    <Phone size={20} className="text-orange" />
                   </div>
                   <div>
                     <div className="text-dark font-semibold text-sm mb-1">Phone</div>
@@ -144,36 +124,28 @@ function ContactSection() {
                     </a>
                   </div>
                 </div>
-
-                <div className="flex gap-4">
-                  <div className="w-12 h-12 bg-orange/10 rounded-xl flex items-center justify-center shrink-0">
-                    <Mail size={22} className="text-orange" />
+                <div className="flex gap-3 sm:gap-4">
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-orange/10 rounded-xl flex items-center justify-center shrink-0">
+                    <Mail size={20} className="text-orange" />
                   </div>
                   <div>
                     <div className="text-dark font-semibold text-sm mb-1">Email</div>
-                    <div className="space-y-1">
-                      <a href="mailto:abhishek@unicornuae.com" className="block text-gray-text text-sm hover:text-orange transition-colors">
-                        abhishek@unicornuae.com
-                      </a>
-                      <a href="mailto:sales@unicornuae.com" className="block text-gray-text text-sm hover:text-orange transition-colors">
-                        sales@unicornuae.com
-                      </a>
-                    </div>
+                    <a href="mailto:abhishek@unicornuae.com" className="block text-gray-text text-xs sm:text-sm hover:text-orange transition-colors break-all">
+                      abhishek@unicornuae.com
+                    </a>
+                    <a href="mailto:sales@unicornuae.com" className="block text-gray-text text-xs sm:text-sm hover:text-orange transition-colors break-all">
+                      sales@unicornuae.com
+                    </a>
                   </div>
                 </div>
-
-                <div className="flex gap-4">
-                  <div className="w-12 h-12 bg-orange/10 rounded-xl flex items-center justify-center shrink-0">
-                    <Globe size={22} className="text-orange" />
+                <div className="flex gap-3 sm:gap-4">
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-orange/10 rounded-xl flex items-center justify-center shrink-0">
+                    <Globe size={20} className="text-orange" />
                   </div>
                   <div>
                     <div className="text-dark font-semibold text-sm mb-1">Website</div>
-                    <a
-                      href="https://www.unicornuae.com"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-gray-text text-sm hover:text-orange transition-colors"
-                    >
+                    <a href="https://www.unicornuae.com" target="_blank" rel="noopener noreferrer"
+                      className="text-gray-text text-sm hover:text-orange transition-colors">
                       www.unicornuae.com
                     </a>
                   </div>
@@ -181,19 +153,15 @@ function ContactSection() {
               </div>
 
               {/* Map placeholder */}
-              <div className="mt-8 rounded-xl overflow-hidden border border-gray-200 shadow-md">
-                <div className="bg-gray-light h-56 flex flex-col items-center justify-center gap-3">
-                  <MapPin size={36} className="text-orange" />
+              <div className="mt-6 sm:mt-8 rounded-xl overflow-hidden border border-gray-200 shadow-md">
+                <div className="bg-gray-light h-44 sm:h-56 flex flex-col items-center justify-center gap-3">
+                  <MapPin size={32} className="text-orange" />
                   <div className="text-center">
                     <div className="text-navy font-semibold text-sm">Mussafah South ICAD III</div>
                     <div className="text-gray-text text-xs">Abu Dhabi, UAE</div>
                   </div>
-                  <a
-                    href="https://maps.google.com/?q=Mussafah+South+ICAD+III+Abu+Dhabi+UAE"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-primary text-xs py-2 px-4 mt-2"
-                  >
+                  <a href="https://maps.google.com/?q=Mussafah+South+ICAD+III+Abu+Dhabi+UAE"
+                    target="_blank" rel="noopener noreferrer" className="btn-primary text-xs py-2 px-4">
                     Open in Google Maps
                   </a>
                 </div>
@@ -201,149 +169,114 @@ function ContactSection() {
             </FadeIn>
           </div>
 
-          {/* Contact Form */}
-          <div className="lg:col-span-3">
+          {/* ── Contact Form ── */}
+          <div className="lg:col-span-3 order-2">
             <FadeIn delay={0.1}>
-              <div className="bg-gray-light rounded-2xl p-8 md:p-10 shadow-sm">
-                <h3 className="text-navy font-bold text-xl mb-2 font-display">Send Us an Enquiry</h3>
-                <p className="text-gray-text text-sm mb-8">
+              <div className="bg-gray-light rounded-2xl p-6 sm:p-8 md:p-10 shadow-sm">
+                <h3 className="text-navy font-bold text-lg sm:text-xl mb-2 font-display">Send Us an Enquiry</h3>
+                <p className="text-gray-text text-xs sm:text-sm mb-6 sm:mb-8">
                   Fill in the form below and we will get back to you promptly. Required fields are marked with *.
                 </p>
 
-                {submitted ? (
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    className="text-center py-12"
-                  >
-                    <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <CheckCircle2 size={32} className="text-green-600" />
+                {/* SUCCESS */}
+                {status === 'success' && (
+                  <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}
+                    className="text-center py-10 sm:py-12">
+                    <div className="w-16 h-16 sm:w-20 sm:h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-5">
+                      <CheckCircle2 size={36} className="text-green-600" />
                     </div>
-                    <h4 className="text-navy font-bold text-xl mb-3 font-display">Email Client Opened</h4>
-                    <p className="text-gray-text text-sm max-w-sm mx-auto leading-relaxed">
-                      Your default email application has been opened with your enquiry details pre-filled. Please send the email to complete your enquiry.
+                    <h4 className="text-navy font-bold text-xl sm:text-2xl mb-3 font-display">Message Sent!</h4>
+                    <p className="text-gray-text text-sm max-w-sm mx-auto leading-relaxed mb-5 sm:mb-6">
+                      Your enquiry has been delivered successfully. Our team will get back to you as soon as possible.
                     </p>
-                    <button
-                      onClick={() => setSubmitted(false)}
-                      className="mt-6 text-orange text-sm font-semibold hover:underline"
-                    >
+                    <button onClick={() => setStatus('idle')} className="text-orange text-sm font-semibold hover:underline">
                       Submit Another Enquiry
                     </button>
                   </motion.div>
-                ) : (
-                  <form onSubmit={handleSubmit} className="space-y-5" noValidate>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                )}
+
+                {/* ERROR */}
+                {status === 'error' && (
+                  <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}
+                    className="flex items-start gap-3 bg-red-50 border border-red-200 rounded-lg p-3 sm:p-4 mb-5 sm:mb-6">
+                    <AlertCircle size={16} className="text-red-500 shrink-0 mt-0.5" />
+                    <div>
+                      <p className="text-red-700 text-sm font-semibold">Failed to send message</p>
+                      <p className="text-red-600 text-xs mt-1">{errorMsg}</p>
+                    </div>
+                  </motion.div>
+                )}
+
+                {/* FORM */}
+                {status !== 'success' && (
+                  <form ref={formRef} onSubmit={handleSubmit} className="space-y-4 sm:space-y-5" noValidate>
+                    {/* Row 1 */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                       <div>
-                        <label className="block text-dark text-xs font-semibold uppercase tracking-wider mb-2">
-                          Full Name *
-                        </label>
-                        <input
-                          type="text"
-                          name="name"
-                          value={form.name}
-                          onChange={handleChange}
-                          placeholder="Your full name"
-                          className={inputClass('name')}
-                        />
+                        <label className="block text-dark text-xs font-semibold uppercase tracking-wider mb-1.5 sm:mb-2">Full Name *</label>
+                        <input type="text" name="name" value={form.name} onChange={handleChange}
+                          placeholder="Your full name" className={inputClass('name')} />
                         {errors.name && (
                           <p className="mt-1 text-red-500 text-xs flex items-center gap-1">
-                            <AlertCircle size={12} /> {errors.name}
+                            <AlertCircle size={11} /> {errors.name}
                           </p>
                         )}
                       </div>
                       <div>
-                        <label className="block text-dark text-xs font-semibold uppercase tracking-wider mb-2">
-                          Company Name
-                        </label>
-                        <input
-                          type="text"
-                          name="company"
-                          value={form.company}
-                          onChange={handleChange}
-                          placeholder="Your company"
-                          className={inputClass('company')}
-                        />
+                        <label className="block text-dark text-xs font-semibold uppercase tracking-wider mb-1.5 sm:mb-2">Company Name</label>
+                        <input type="text" name="company" value={form.company} onChange={handleChange}
+                          placeholder="Your company" className={inputClass('company')} />
                       </div>
                     </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    {/* Row 2 */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                       <div>
-                        <label className="block text-dark text-xs font-semibold uppercase tracking-wider mb-2">
-                          Email Address *
-                        </label>
-                        <input
-                          type="email"
-                          name="email"
-                          value={form.email}
-                          onChange={handleChange}
-                          placeholder="your@email.com"
-                          className={inputClass('email')}
-                        />
+                        <label className="block text-dark text-xs font-semibold uppercase tracking-wider mb-1.5 sm:mb-2">Email Address *</label>
+                        <input type="email" name="email" value={form.email} onChange={handleChange}
+                          placeholder="your@email.com" className={inputClass('email')} />
                         {errors.email && (
                           <p className="mt-1 text-red-500 text-xs flex items-center gap-1">
-                            <AlertCircle size={12} /> {errors.email}
+                            <AlertCircle size={11} /> {errors.email}
                           </p>
                         )}
                       </div>
                       <div>
-                        <label className="block text-dark text-xs font-semibold uppercase tracking-wider mb-2">
-                          Phone Number
-                        </label>
-                        <input
-                          type="tel"
-                          name="phone"
-                          value={form.phone}
-                          onChange={handleChange}
-                          placeholder="+971 50 000 0000"
-                          className={inputClass('phone')}
-                        />
+                        <label className="block text-dark text-xs font-semibold uppercase tracking-wider mb-1.5 sm:mb-2">Phone Number</label>
+                        <input type="tel" name="phone" value={form.phone} onChange={handleChange}
+                          placeholder="+971 50 000 0000" className={inputClass('phone')} />
                       </div>
                     </div>
-
+                    {/* Service dropdown */}
                     <div>
-                      <label className="block text-dark text-xs font-semibold uppercase tracking-wider mb-2">
-                        Service Required
-                      </label>
-                      <select
-                        name="service"
-                        value={form.service}
-                        onChange={handleChange}
-                        className={inputClass('service')}
-                      >
+                      <label className="block text-dark text-xs font-semibold uppercase tracking-wider mb-1.5 sm:mb-2">Service Required</label>
+                      <select name="service" value={form.service} onChange={handleChange} className={inputClass('service')}>
                         <option value="">Select a service...</option>
-                        {serviceOptions.map((s) => (
-                          <option key={s} value={s}>{s}</option>
-                        ))}
+                        {serviceOptions.map(s => <option key={s} value={s}>{s}</option>)}
                       </select>
                     </div>
-
+                    {/* Message */}
                     <div>
-                      <label className="block text-dark text-xs font-semibold uppercase tracking-wider mb-2">
-                        Message *
-                      </label>
-                      <textarea
-                        name="message"
-                        value={form.message}
-                        onChange={handleChange}
-                        rows={5}
+                      <label className="block text-dark text-xs font-semibold uppercase tracking-wider mb-1.5 sm:mb-2">Message *</label>
+                      <textarea name="message" value={form.message} onChange={handleChange} rows={5}
                         placeholder="Please describe your project, service requirements, or any questions you may have..."
-                        className={`${inputClass('message')} resize-none`}
-                      />
+                        className={`${inputClass('message')} resize-none`} />
                       {errors.message && (
                         <p className="mt-1 text-red-500 text-xs flex items-center gap-1">
-                          <AlertCircle size={12} /> {errors.message}
+                          <AlertCircle size={11} /> {errors.message}
                         </p>
                       )}
                     </div>
-
-                    <div className="flex flex-col sm:flex-row gap-4 items-start">
-                      <button type="submit" className="btn-primary">
-                        <Send size={16} /> Send Enquiry
-                      </button>
-                      <p className="text-gray-text text-xs leading-relaxed max-w-xs mt-1">
-                        This form will open your email application with your enquiry pre-filled.
-                      </p>
-                    </div>
+                    {/* Submit */}
+                    <button type="submit" disabled={status === 'sending'}
+                      className="btn-primary w-full justify-center text-sm py-3.5 disabled:opacity-60 disabled:cursor-not-allowed">
+                      {status === 'sending'
+                        ? <><Loader2 size={16} className="animate-spin" /> Sending...</>
+                        : <><Send size={16} /> Send Enquiry</>
+                      }
+                    </button>
+                    <p className="text-gray-text text-xs text-center leading-relaxed">
+                      Your message will be sent directly to our team at Unicorn Oilfield.
+                    </p>
                   </form>
                 )}
               </div>
@@ -363,4 +296,3 @@ export default function Contact() {
     </>
   )
 }
-

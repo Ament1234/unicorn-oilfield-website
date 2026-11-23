@@ -18,16 +18,19 @@ export default function SectionTitle({ tag, title, subtitle, light = false, cent
           {tag}
         </span>
       )}
-      <h2 className={`text-3xl md:text-4xl lg:text-5xl font-bold leading-tight font-display ${light ? 'text-white' : 'text-navy'}`}>
+      <h2 className={`text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-tight font-display ${
+        light ? 'text-white' : 'text-navy'
+      }`}>
         {title}
       </h2>
-      <span className={`block w-16 h-1 bg-orange mt-4 mb-6 ${center ? 'mx-auto' : ''}`} />
+      <span className={`block w-16 h-1 bg-orange mt-4 mb-5 ${center ? 'mx-auto' : ''}`} />
       {subtitle && (
-        <p className={`text-base md:text-lg leading-relaxed ${light ? 'text-white/70' : 'text-gray-text'} max-w-2xl ${center ? 'mx-auto' : ''}`}>
+        <p className={`text-sm sm:text-base md:text-lg leading-relaxed ${
+          light ? 'text-white/70' : 'text-gray-text'
+        } max-w-2xl ${center ? 'mx-auto' : ''}`}>
           {subtitle}
         </p>
       )}
     </motion.div>
   )
 }
-
