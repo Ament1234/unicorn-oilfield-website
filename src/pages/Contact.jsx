@@ -59,8 +59,15 @@ function ContactSection() {
   }, [])
 
   const serviceOptions = [
-    'Controlled Bolt Torquing','Bolt Tensioning','Pneumatic Cold Cutting',
-    'Flange Management','Hydrotest Services','General Enquiry','Equipment Supply','Other',
+    'Controlled Bolt Torquing & Tensioning',
+    'Bolt Torquing',
+    'Bolt Tensioning',
+    'Pneumatic Cold Cutting Services',
+    'Flange Management',
+    'Hydrotest Services',
+    'General Enquiry',
+    'Equipment Supply',
+    'Other',
   ]
 
   const validate = () => {

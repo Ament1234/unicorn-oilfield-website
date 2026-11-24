@@ -160,7 +160,7 @@ function Hero() {
                 <motion.div animate={{ y: [0, 8, 0] }}
                   transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
                   className="absolute -bottom-4 -right-4 bg-navy border border-white/10 rounded-xl p-4 shadow-2xl">
-                  <div className="text-orange text-xl font-black font-display">5+</div>
+                  <div className="text-orange text-xl font-black font-display">6</div>
                   <div className="text-white/70 text-xs uppercase tracking-wider">Core Services</div>
                 </motion.div>
               </div>
@@ -173,7 +173,7 @@ function Hero() {
             className="mt-12 sm:mt-20 grid grid-cols-2 md:grid-cols-4 gap-px bg-white/10 rounded-2xl overflow-hidden border border-white/10">
             {[
               { value: 2020, suffix: '', label: 'Year Founded' },
-              { value: 5, suffix: '+', label: 'Core Services' },
+              { value: 6, suffix: '', label: 'Core Services' },
               { value: 4, suffix: '', label: 'Industries Served' },
               { value: 100, suffix: '%', label: 'Safety Focused' },
             ].map((stat) => (
@@ -282,8 +282,12 @@ function CompanyIntro() {
 ══════════════════════════════════════════ */
 function ServiceTicker() {
   const items = [
-    'Controlled Bolt Torquing', 'Bolt Tensioning', 'Pneumatic Cold Cutting',
-    'Flange Management', 'Hydrotest Services', 'Industrial Equipment Supply',
+    'Controlled Bolt Torquing & Tensioning',
+    'Bolt Torquing',
+    'Bolt Tensioning',
+    'Pneumatic Cold Cutting Services',
+    'Flange Management',
+    'Hydrotest Services',
   ]
   const doubled = [...items, ...items]
   return (

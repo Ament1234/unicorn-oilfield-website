@@ -168,7 +168,7 @@ export default function Services() {
             {services.map((s) => (
               <a key={s.id} href={`#${s.id}`}
                 className="shrink-0 px-3 sm:px-5 py-3 sm:py-4 text-white/60 text-xs font-semibold uppercase tracking-wider hover:text-orange hover:bg-white/5 transition-colors border-b-2 border-transparent hover:border-orange whitespace-nowrap">
-                {s.title.replace('Controlled ', '')}
+                {s.navLabel || s.title}
               </a>
             ))}
           </div>
