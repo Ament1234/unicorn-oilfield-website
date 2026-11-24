@@ -1,12 +1,17 @@
-import { useRef, useState } from 'react'
+import { useRef, useState, useEffect } from 'react'
 import { motion, useInView } from 'framer-motion'
 import emailjs from '@emailjs/browser'
 import { Phone, Mail, MapPin, Globe, Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react'
 import SectionTitle from '../components/SectionTitle'
 
-const EMAILJS_SERVICE_ID  = import.meta.env.VITE_EMAILJS_SERVICE_ID  || 'YOUR_SERVICE_ID'
-const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'YOUR_TEMPLATE_ID'
-const EMAILJS_PUBLIC_KEY  = import.meta.env.VITE_EMAILJS_PUBLIC_KEY  || 'YOUR_PUBLIC_KEY'
+const EMAILJS_SERVICE_ID  = (import.meta.env.VITE_EMAILJS_SERVICE_ID  || '').trim() || 'YOUR_SERVICE_ID'
+const EMAILJS_TEMPLATE_ID = (import.meta.env.VITE_EMAILJS_TEMPLATE_ID || '').trim() || 'YOUR_TEMPLATE_ID'
+const EMAILJS_PUBLIC_KEY  = (import.meta.env.VITE_EMAILJS_PUBLIC_KEY  || '').trim() || 'YOUR_PUBLIC_KEY'
+
+// Initialize EmailJS with the Public Key if available
+if (EMAILJS_PUBLIC_KEY && EMAILJS_PUBLIC_KEY !== 'YOUR_PUBLIC_KEY') {
+  emailjs.init(EMAILJS_PUBLIC_KEY)
+}
 
 function FadeIn({ children, delay = 0, className = '' }) {
   const ref = useRef(null)
@@ -41,6 +46,17 @@ function ContactSection() {
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle')
   const [errorMsg, setErrorMsg] = useState('')
+
+  // Diagnostic to report variable presence in console without revealing actual values
+  useEffect(() => {
+    const diagnostic = {
+      VITE_EMAILJS_SERVICE_ID_PRESENT: Boolean(EMAILJS_SERVICE_ID && EMAILJS_SERVICE_ID !== 'YOUR_SERVICE_ID'),
+      VITE_EMAILJS_TEMPLATE_ID_PRESENT: Boolean(EMAILJS_TEMPLATE_ID && EMAILJS_TEMPLATE_ID !== 'YOUR_TEMPLATE_ID'),
+      VITE_EMAILJS_PUBLIC_KEY_PRESENT: Boolean(EMAILJS_PUBLIC_KEY && EMAILJS_PUBLIC_KEY !== 'YOUR_PUBLIC_KEY'),
+      MODE: import.meta.env.MODE,
+    }
+    console.info('[EmailJS Diagnostic]', diagnostic)
+  }, [])
 
   const serviceOptions = [
     'Controlled Bolt Torquing','Bolt Tensioning','Pneumatic Cold Cutting',
