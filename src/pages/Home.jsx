@@ -354,7 +354,7 @@ function ServicesSection() {
                   <h3 className="text-white font-bold text-base sm:text-lg font-display leading-tight mb-1.5">
                     {service.title}
                   </h3>
-                  <p className="text-white/75 text-xs sm:text-sm leading-relaxed line-clamp-2 mb-2">
+                  <p className="text-white/75 text-xs sm:text-sm leading-relaxed line-clamp-3 mb-2">
                     {service.shortDesc}
                   </p>
                   <div className="flex items-center gap-2 text-orange text-xs sm:text-sm font-semibold">
