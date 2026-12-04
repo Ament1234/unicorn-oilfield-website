@@ -3,6 +3,7 @@ import { motion, useInView } from 'framer-motion'
 import emailjs from '@emailjs/browser'
 import { Phone, Mail, MapPin, Globe, Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react'
 import SectionTitle from '../components/SectionTitle'
+import { services } from '../data/services'
 
 const EMAILJS_SERVICE_ID  = (import.meta.env.VITE_EMAILJS_SERVICE_ID  || '').trim() || 'YOUR_SERVICE_ID'
 const EMAILJS_TEMPLATE_ID = (import.meta.env.VITE_EMAILJS_TEMPLATE_ID || '').trim() || 'YOUR_TEMPLATE_ID'
@@ -28,7 +29,7 @@ function PageHero() {
   return (
     <section className="page-hero">
       <div className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: "url('https://images.unsplash.com/photo-1565688534245-05d6b5be184a?w=1600&q=80')" }} />
+        style={{ backgroundImage: "url('/images/ai/mission-engineering.jpg')" }} />
       <div className="absolute inset-0 bg-navy/88" />
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <span className="inline-block text-orange text-xs font-bold uppercase tracking-[0.2em] mb-3 sm:mb-4">Contact Us</span>
@@ -58,17 +59,7 @@ function ContactSection() {
     console.info('[EmailJS Diagnostic]', diagnostic)
   }, [])
 
-  const serviceOptions = [
-    'Controlled Bolt Torquing & Tensioning',
-    'Bolt Torquing',
-    'Bolt Tensioning',
-    'Pneumatic Cold Cutting Services',
-    'Flange Management',
-    'Hydrotest Services',
-    'General Enquiry',
-    'Equipment Supply',
-    'Other',
-  ]
+  const serviceOptions = services.map((s) => s.title)
 
   const validate = () => {
     const e = {}
@@ -95,7 +86,7 @@ function ContactSection() {
         from_name: form.name, company: form.company || 'N/A',
         reply_to: form.email, phone: form.phone || 'N/A',
         service: form.service || 'General Enquiry', message: form.message,
-        to_email: 'instgramfor28@gmail.com',
+        to_email: 'sales@unicornuae.com',
       }, EMAILJS_PUBLIC_KEY)
       setStatus('success')
       setForm({ name:'', company:'', email:'', phone:'', service:'', message:'' })
@@ -127,13 +118,15 @@ function ContactSection() {
                     <MapPin size={20} className="text-orange" />
                   </div>
                   <div>
-                    <div className="text-dark font-semibold text-sm mb-1">Office Address</div>
-                    <p className="text-gray-text text-xs sm:text-sm leading-relaxed">
+                    <div className="text-dark font-semibold text-sm mb-1">Location</div>
+                    <p className="text-gray-text text-xs sm:text-sm leading-relaxed mb-1">
                       Unicorn Oilfield Equipment Sales &amp; Services LLC<br />
-                      P.O. Box: 778207, 27/A14, Plot-27A14,<br />
-                      Mussafah South ICAD III,<br />
-                      Industrial Area, Abu Dhabi, UAE
+                      Abu Dhabi, United Arab Emirates
                     </p>
+                    <a href="https://share.google/G9QPpqtBjwa2xxxRh" target="_blank" rel="noopener noreferrer"
+                      className="text-orange text-xs sm:text-sm font-medium hover:underline break-all">
+                      View Location on Google Maps
+                    </a>
                   </div>
                 </div>
                 <div className="flex gap-3 sm:gap-4">
@@ -142,8 +135,8 @@ function ContactSection() {
                   </div>
                   <div>
                     <div className="text-dark font-semibold text-sm mb-1">Phone</div>
-                    <a href="tel:+971509552440" className="text-gray-text text-sm hover:text-orange transition-colors">
-                      +971 50 955 2440
+                    <a href="tel:+971586181963" className="text-gray-text text-sm hover:text-orange transition-colors">
+                      +971 58 618 1963
                     </a>
                   </div>
                 </div>
@@ -153,9 +146,6 @@ function ContactSection() {
                   </div>
                   <div>
                     <div className="text-dark font-semibold text-sm mb-1">Email</div>
-                    <a href="mailto:abhishek@unicornuae.com" className="block text-gray-text text-xs sm:text-sm hover:text-orange transition-colors break-all">
-                      abhishek@unicornuae.com
-                    </a>
                     <a href="mailto:sales@unicornuae.com" className="block text-gray-text text-xs sm:text-sm hover:text-orange transition-colors break-all">
                       sales@unicornuae.com
                     </a>
@@ -180,10 +170,10 @@ function ContactSection() {
                 <div className="bg-gray-light h-44 sm:h-56 flex flex-col items-center justify-center gap-3">
                   <MapPin size={32} className="text-orange" />
                   <div className="text-center">
-                    <div className="text-navy font-semibold text-sm">Mussafah South ICAD III</div>
+                    <div className="text-navy font-semibold text-sm">Unicorn Oilfield Equipment Sales &amp; Services LLC</div>
                     <div className="text-gray-text text-xs">Abu Dhabi, UAE</div>
                   </div>
-                  <a href="https://maps.google.com/?q=Mussafah+South+ICAD+III+Abu+Dhabi+UAE"
+                  <a href="https://share.google/G9QPpqtBjwa2xxxRh"
                     target="_blank" rel="noopener noreferrer" className="btn-primary text-xs py-2 px-4">
                     Open in Google Maps
                   </a>

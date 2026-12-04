@@ -8,6 +8,7 @@ import {
   Factory, Star, Phone,
 } from 'lucide-react'
 import CTA from '../components/CTA'
+import { WhatsAppIcon, WHATSAPP_URL } from '../components/WhatsAppButton'
 import { services } from '../data/services'
 
 /* ─── Animated counter ─────────────────────────────── */
@@ -61,7 +62,7 @@ function Hero() {
     <section className="relative min-h-screen flex items-center overflow-hidden">
       <motion.div style={{ y }} className="absolute inset-0 scale-110">
         <div className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url('/hero-oilfield.jpg')" }} />
+          style={{ backgroundImage: "url('/images/ai/hero-offshore.jpg')" }} />
       </motion.div>
       <div className="absolute inset-0 bg-gradient-to-r from-navy-dark/95 via-navy/80 to-navy-dark/45" />
       <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/90 via-navy/30 to-transparent" />
@@ -111,7 +112,7 @@ function Hero() {
               <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.8 }}
                 className="text-white/75 text-sm sm:text-base md:text-lg leading-relaxed mb-8 sm:mb-10 max-w-xl">
-                Your Trusted Partner for Oilfield Equipment, Industrial Engineering and Specialized Technical Services across the UAE, GCC and beyond.
+                Powering the Oil &amp; Gas Industry with Reliable Equipment, Expert Engineering, and Specialized Technical Services Across the UAE, GCC, and Beyond.
               </motion.p>
 
               {/* CTAs */}
@@ -140,15 +141,22 @@ function Hero() {
               className="lg:col-span-5 hidden lg:block">
               <div className="relative">
                 <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-white/10">
-                  <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=700&q=85"
+                  <img src="/images/ai/hero-operations.jpg"
                     alt="Industrial operations" className="w-full h-72 xl:h-80 object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/80 to-transparent" />
                   <div className="absolute bottom-0 left-0 right-0 p-5">
-                    <div className="flex items-center gap-2 mb-1">
+                    <div className="flex items-center gap-2 mb-1.5">
                       <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
-                      <span className="text-white/70 text-xs uppercase tracking-wider">Active Operations</span>
+                      <span className="text-white/70 text-xs uppercase tracking-wider">Active Operations in UAE</span>
                     </div>
-                    <p className="text-white font-semibold text-sm">Mussafah Industrial Area, Abu Dhabi</p>
+                    <div className="flex items-center gap-2.5">
+                      <img
+                        src="/images/uae-flag.png"
+                        alt="UAE Flag"
+                        className="w-7 h-5 object-cover rounded-[3px] shadow-md border border-white/20 shrink-0"
+                      />
+                      <p className="text-white font-semibold text-sm">United Arab Emirates</p>
+                    </div>
                   </div>
                 </div>
                 <motion.div animate={{ y: [0, -8, 0] }}
@@ -220,10 +228,10 @@ function CompanyIntro() {
             </h2>
             <div className="w-16 h-1 bg-orange mb-6 sm:mb-8" />
             <p className="text-gray-text text-sm sm:text-base leading-relaxed mb-5">
-              Unicorn Oilfield Equipment Sales &amp; Services LLC was established in 2020 in Abu Dhabi, UAE. We specialize in delivering precision industrial services and supplying electrical and mechanical products to the Oil &amp; Gas, Energy, and Industrial sectors.
+              Unicorn Oilfield Equipment Sales &amp; Services LLC is a UAE-based company specializing in providing skilled technical crews and advanced equipment solutions for the oil, gas, and energy industries.
             </p>
             <p className="text-gray-text text-sm sm:text-base leading-relaxed mb-8 sm:mb-10">
-              Based in the heart of Abu Dhabi's industrial zone, our vision is to expand throughout the UAE, GCC, and international markets — delivering dependable industrial solutions built on expertise, safety, and trust.
+              We focus on delivering Bolt Torquing, Bolt Tensioning, Cold Cutting and Beveling, Flange Facing and Flange Face Serration, Hydro Testing, and Flange Management — ensuring safe, efficient, and reliable onsite operations for our clients across diverse industrial sectors.
             </p>
             <div className="grid grid-cols-1 xs:grid-cols-2 gap-3 mb-8 sm:mb-10">
               {['Safety-First Culture', 'Technical Excellence', 'Reliable Partnership', 'Fast Mobilisation'].map((v) => (
@@ -246,13 +254,13 @@ function CompanyIntro() {
           <Reveal direction="right" delay={0.15}>
             <div className="relative h-72 sm:h-96 lg:h-[520px]">
               <div className="absolute top-0 left-0 right-0 sm:right-8 h-full sm:h-[85%] rounded-2xl overflow-hidden shadow-2xl">
-                <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=800&q=85"
+                <img src="/images/ai/hero-operations.jpg"
                   alt="Industrial technician" className="w-full h-full object-cover" loading="lazy" />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy/30 to-transparent" />
               </div>
               {/* Secondary image hidden on small screens */}
               <div className="absolute bottom-0 right-0 w-40 h-40 sm:w-48 sm:h-48 rounded-2xl overflow-hidden shadow-xl border-4 border-white hidden sm:block">
-                <img src="https://images.unsplash.com/photo-1587293852726-70cdb56c2866?w=400&q=85"
+                <img src="/images/ai/industrial-flange.jpg"
                   alt="Industrial flange" className="w-full h-full object-cover" loading="lazy" />
               </div>
               {/* Floating card */}
@@ -264,8 +272,8 @@ function CompanyIntro() {
                     <MapPin size={15} className="text-white" />
                   </div>
                   <div>
-                    <div className="font-bold text-xs sm:text-sm">Abu Dhabi, UAE</div>
-                    <div className="text-white/60 text-xs">Mussafah Industrial Area</div>
+                    <div className="font-bold text-xs sm:text-sm">United Arab Emirates</div>
+                    <div className="text-white/60 text-xs">Active Operations in UAE</div>
                   </div>
                 </div>
               </motion.div>
@@ -282,12 +290,12 @@ function CompanyIntro() {
 ══════════════════════════════════════════ */
 function ServiceTicker() {
   const items = [
-    'Controlled Bolt Torquing & Tensioning',
     'Bolt Torquing',
     'Bolt Tensioning',
     'Pneumatic Cold Cutting Services',
-    'Flange Management',
+    'Flange Facing and Flange Face Serration',
     'Hydrotest Services',
+    'Flange Management',
   ]
   const doubled = [...items, ...items]
   return (
@@ -331,23 +339,26 @@ function ServicesSection() {
           {services.map((service, i) => (
             <Reveal key={service.id} delay={Math.min(i * 0.08, 0.3)}>
               <Link to={`/services#${service.id}`}
-                className="group relative block rounded-2xl overflow-hidden h-60 sm:h-72 shadow-xl">
+                className="group relative block rounded-2xl overflow-hidden h-72 sm:h-80 shadow-xl">
                 <img src={service.image} alt={service.title}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/95 via-navy/60 to-navy/10 transition-all duration-500" />
+                <div className="absolute inset-0 bg-gradient-to-t from-navy-dark via-navy/75 to-navy/15 transition-all duration-500" />
                 <div className="absolute inset-0 bg-orange/0 group-hover:bg-orange/15 transition-all duration-500" />
                 <div className="absolute top-4 right-4 text-white/15 text-5xl sm:text-6xl font-black font-display leading-none group-hover:text-orange/30 transition-colors">
                   {String(i + 1).padStart(2, '0')}
                 </div>
                 <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-6">
-                  <span className="inline-block bg-orange/20 border border-orange/40 text-orange text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-2 sm:mb-3">
+                  <span className="inline-block bg-orange/20 border border-orange/40 text-orange text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-2">
                     Service
                   </span>
-                  <h3 className="text-white font-bold text-base sm:text-lg font-display leading-tight">
+                  <h3 className="text-white font-bold text-base sm:text-lg font-display leading-tight mb-1.5">
                     {service.title}
                   </h3>
-                  <div className="flex items-center gap-2 text-white/0 group-hover:text-orange transition-all duration-300 translate-y-2 group-hover:translate-y-0 text-sm font-semibold mt-1">
-                    Learn More <ArrowRight size={13} />
+                  <p className="text-white/75 text-xs sm:text-sm leading-relaxed line-clamp-2 mb-2">
+                    {service.shortDesc}
+                  </p>
+                  <div className="flex items-center gap-2 text-orange text-xs sm:text-sm font-semibold">
+                    Learn More <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
                   </div>
                 </div>
                 <div className="absolute left-0 top-0 bottom-0 w-1 bg-orange scale-y-0 group-hover:scale-y-100 transition-transform duration-500 origin-bottom" />
@@ -423,10 +434,10 @@ function WhyChoose() {
 ══════════════════════════════════════════ */
 function IndustriesSection() {
   const industries = [
-    { title: 'Energy &\nHydrocarbons', sub: 'Oil & Gas · Petrochemical · Terminals', image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=80' },
-    { title: 'Power\nGeneration', sub: 'Plants · Utilities · Gas Grids', image: 'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=700&q=80' },
-    { title: 'Heavy Marine\n& Infrastructure', sub: 'Shipbuilding · Dry Docks · Fabrication', image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=700&q=80' },
-    { title: 'Process\nIndustries', sub: 'Fertilizer · Food · Manufacturing', image: 'https://images.unsplash.com/photo-1565688534245-05d6b5be184a?w=700&q=80' },
+    { title: 'Energy &\nHydrocarbons', sub: 'Oil & Gas · Petrochemical · Terminals', image: '/images/ai/mission-engineering.jpg' },
+    { title: 'Power\nGeneration', sub: 'Plants · Utilities · Gas Grids', image: '/images/ai/hero-operations.jpg' },
+    { title: 'Heavy Marine\n& Infrastructure', sub: 'Shipbuilding · Dry Docks · Fabrication', image: '/images/ai/hero-offshore.jpg' },
+    { title: 'Process\nIndustries', sub: 'Fertilizer · Food · Manufacturing', image: '/images/ai/industrial-flange.jpg' },
   ]
   return (
     <section className="bg-gray-light py-16 sm:py-24 lg:py-28 px-4 sm:px-6">
@@ -493,7 +504,7 @@ function MissionVision() {
           </div>
         </Reveal>
         <div className="relative overflow-hidden min-h-[300px]">
-          <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=900&q=80"
+          <img src="/images/ai/mission-engineering.jpg"
             alt="Mission" className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
           <div className="absolute inset-0 bg-navy-dark/88" />
           <Reveal direction="right">
@@ -528,10 +539,11 @@ function ClientsSection() {
     { name: 'Penta Global', logo: '/clients/penta-global.png' },
     { name: 'NMDC Energy', logo: '/clients/nmdc.png' },
   ]
+  const marqueeClients = [...clients, ...clients]
 
   return (
-    <section className="bg-white py-16 sm:py-24 lg:py-28 px-4 sm:px-6">
-      <div className="max-w-7xl mx-auto">
+    <section className="bg-white py-16 sm:py-24 lg:py-28 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <Reveal className="text-center mb-10 sm:mb-14">
           <span className="text-orange text-xs font-bold uppercase tracking-[0.25em] mb-4 block">Our Valued Clients</span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-navy font-display mb-4">
@@ -542,35 +554,30 @@ function ClientsSection() {
             Delivering precision engineering, bolting solutions, and specialized technical services to leading contractors and energy operators across the UAE and GCC.
           </p>
         </Reveal>
+      </div>
 
-        {/* Client Logos Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6 mb-10 sm:mb-12">
-          {clients.map((c, i) => (
-            <Reveal key={c.name} delay={Math.min(i * 0.05, 0.25)}>
-              <div className="group bg-white rounded-xl border border-gray-100 hover:border-orange/30 shadow-sm hover:shadow-xl hover:-translate-y-1 p-5 sm:p-6 h-28 sm:h-32 flex items-center justify-center transition-all duration-300">
+      {/* Continuous Right-to-Left Marquee */}
+      <div className="relative w-full overflow-hidden py-4">
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-32 bg-gradient-to-r from-white to-transparent z-10" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-32 bg-gradient-to-l from-white to-transparent z-10" />
+        <motion.div
+          animate={{ x: ['0%', '-50%'] }}
+          transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
+          className="flex w-max"
+        >
+          {marqueeClients.map((c, i) => (
+            <div key={`${c.name}-${i}`} className="px-3 sm:px-4 shrink-0">
+              <div className="group bg-white rounded-xl border border-gray-100 hover:border-orange/30 shadow-sm hover:shadow-lg px-6 py-4 w-44 sm:w-52 h-24 sm:h-28 flex items-center justify-center transition-all duration-300">
                 <img
                   src={c.logo}
                   alt={c.name}
-                  className="max-h-14 sm:max-h-16 max-w-full object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300"
+                  className="max-h-14 sm:max-h-16 max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
                   loading="lazy"
                 />
               </div>
-            </Reveal>
-          ))}
-          {/* Partnership callout card */}
-          <Reveal delay={0.25}>
-            <div className="bg-navy rounded-xl p-5 sm:p-6 h-28 sm:h-32 flex flex-col items-center justify-center text-center transition-all duration-300">
-              <span className="text-orange font-bold text-xs uppercase tracking-widest mb-1 font-display">Grow With Us</span>
-              <p className="text-white text-xs font-medium">Join Our Valued Partners</p>
             </div>
-          </Reveal>
-        </div>
-
-        <div className="text-center">
-          <Link to="/clients" className="btn-outline-orange text-sm w-full sm:w-auto">
-            View All Clients &amp; Partners <ArrowRight size={15} />
-          </Link>
-        </div>
+          ))}
+        </motion.div>
       </div>
     </section>
   )
@@ -594,13 +601,21 @@ function ContactStrip() {
           </Reveal>
           <Reveal direction="right">
             <div className="flex flex-col xs:flex-row gap-3 sm:gap-4 w-full md:w-auto">
-              <a href="tel:+971509552440"
+              <a href="tel:+971586181963"
                 className="inline-flex items-center justify-center gap-3 bg-navy text-white px-5 sm:px-7 py-3.5 sm:py-4 rounded-lg font-bold text-sm hover:bg-navy-industrial transition-colors w-full xs:w-auto">
-                <Phone size={15} className="text-orange" /> +971 50 955 2440
+                <Phone size={15} className="text-orange" /> +971 58 618 1963
               </a>
               <Link to="/contact" className="btn-primary text-sm py-3.5 sm:py-4 w-full xs:w-auto">
                 Send Enquiry <ArrowRight size={15} />
               </Link>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white px-5 sm:px-6 py-3.5 sm:py-4 rounded-lg font-bold text-sm transition-colors w-full xs:w-auto shadow-md"
+              >
+                <WhatsAppIcon size={18} /> WhatsApp
+              </a>
             </div>
           </Reveal>
         </div>

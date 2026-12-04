@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 88" fill="none">
+  <!-- UAE Map Silhouette -->
+  <path
+    d="M8 61 L12 53 L22 49 L34 52 L44 49 L52 45 L62 38 L70 32 L78 25 L85 16 L91 12 L94 18 L93 26 L98 33 L97 44 L89 47 L85 57 L74 61 L70 73 L45 75 L18 71 Z"
+    fill="rgba(242, 140, 40, 0.25)"
+    stroke="#F28C28"
+    stroke-width="2"
+    stroke-linejoin="round"
+  />
+  <!-- Abu Dhabi / UAE operational pulse dot -->
+  <circle cx="52" cy="49" r="7" fill="rgba(74, 222, 128, 0.28)" />
+  <circle cx="52" cy="49" r="3.2" fill="#4ADE80" stroke="#071B2D" stroke-width="1.2" />
+</svg>

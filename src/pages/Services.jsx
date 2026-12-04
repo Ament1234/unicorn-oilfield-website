@@ -21,7 +21,7 @@ function PageHero() {
   return (
     <section className="page-hero">
       <div className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: "url('https://images.unsplash.com/photo-1587293852726-70cdb56c2866?w=1600&q=80')" }} />
+        style={{ backgroundImage: "url('/images/ai/industrial-flange.jpg')" }} />
       <div className="absolute inset-0 bg-navy/85" />
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <span className="inline-block text-orange text-xs font-bold uppercase tracking-[0.2em] mb-3 sm:mb-4">What We Offer</span>
@@ -134,7 +134,7 @@ function ServiceDetail({ service, index }) {
                 <Link to="/contact" className="btn-primary text-xs sm:text-sm w-full xs:w-auto">
                   Enquire About This Service <ArrowRight size={14} />
                 </Link>
-                <a href="tel:+971509552440" className="btn-outline-orange text-xs sm:text-sm w-full xs:w-auto">
+                <a href="tel:+971586181963" className="btn-outline-orange text-xs sm:text-sm w-full xs:w-auto">
                   <Phone size={14} /> Call Us
                 </a>
               </div>

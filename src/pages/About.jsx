@@ -20,7 +20,7 @@ function PageHero() {
   return (
     <section className="page-hero">
       <div className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: "url('https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=1600&q=80')" }} />
+        style={{ backgroundImage: "url('/images/ai/mission-engineering.jpg')" }} />
       <div className="absolute inset-0 bg-navy/85" />
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <span className="inline-block text-orange text-xs font-bold uppercase tracking-[0.2em] mb-3 sm:mb-4">Company Profile</span>
@@ -40,9 +40,8 @@ function WhoWeAre() {
           <FadeIn>
             <SectionTitle tag="Our Story" title="Who We Are" />
             <div className="space-y-4 sm:space-y-5 text-gray-text leading-relaxed text-sm sm:text-base mt-4">
-              <p>Unicorn Oilfield Equipment Sales &amp; Services LLC is an Abu Dhabi-based industrial services and equipment company established in 2020. We specialize in delivering precision-driven industrial services and supplying a wide range of electrical and mechanical products to the Oil &amp; Gas, Energy, Petrochemical, and Industrial sectors.</p>
-              <p>Since our founding, Unicorn Oilfield has built a reputation for technical excellence, safety, and dependable service delivery. Our team brings hands-on experience across critical industrial applications in the UAE and the broader GCC region.</p>
-              <p>We are committed to expanding our reach throughout the UAE, GCC, and international markets, underpinned by our core values of safety, quality, and continuous improvement.</p>
+              <p>Unicorn Oilfield Equipment Sales &amp; Services LLC is a UAE-based company specializing in providing skilled technical crews and advanced equipment solutions for the oil, gas, and energy industries. We focus on delivering high-precision bolting and cold cutting services, ensuring safe, efficient, and reliable onsite operations for our clients across diverse industrial sectors.</p>
+              <p>We provide fully equipped Bolt Torquing, Bolt Tensioning, Cold Cutting and Beveling, Flange Facing and Flange Face Serration, Hydro Testing, and Flange Management crews on a rental or service basis. Each crew is mobilized with state-of-the-art tools, certified consumables, and complete safety gear, ready to perform critical shutdown, maintenance, or modification tasks at client sites.</p>
             </div>
             <div className="mt-6 sm:mt-8">
               <Link to="/contact" className="btn-primary w-full sm:w-auto">
@@ -52,7 +51,7 @@ function WhoWeAre() {
           </FadeIn>
           <FadeIn delay={0.15}>
             <div className="relative mt-6 lg:mt-0">
-              <img src="https://images.unsplash.com/photo-1565688534245-05d6b5be184a?w=800&q=80"
+              <img src="/images/ai/hero-operations.jpg"
                 alt="Unicorn Oilfield operations"
                 className="rounded-2xl shadow-2xl w-full h-64 sm:h-80 md:h-96 lg:h-[400px] object-cover" loading="lazy" />
               <div className="absolute -bottom-4 -right-4 sm:-bottom-6 sm:-right-6 bg-orange rounded-xl p-4 sm:p-6 shadow-xl">

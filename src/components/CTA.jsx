@@ -3,8 +3,8 @@ import { ArrowRight, Phone } from 'lucide-react'
 
 export default function CTA({
   title    = "Looking for Reliable Industrial Service Solutions?",
-  subtitle = "Partner with Unicorn Oilfield for precision-engineered services, experienced technical teams, and dependable industrial support.",
-  image    = "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=1600&q=80",
+  subtitle = "Contact us today to discuss your project requirements and discover how we can support your operations.",
+  image    = "/images/ai/hero-operations.jpg",
 }) {
   return (
     <section className="relative py-20 md:py-28 overflow-hidden">
@@ -25,8 +25,8 @@ export default function CTA({
           <Link to="/contact" className="btn-primary w-full sm:w-auto">
             Contact Our Team <ArrowRight size={16} />
           </Link>
-          <a href="tel:+971509552440" className="btn-outline w-full sm:w-auto">
-            <Phone size={16} /> +971 50 955 2440
+          <a href="tel:+971586181963" className="btn-outline w-full sm:w-auto">
+            <Phone size={16} /> +971 58 618 1963
           </a>
         </div>
       </div>

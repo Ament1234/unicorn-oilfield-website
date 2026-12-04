@@ -6,17 +6,16 @@ const quickLinks = [
   { label: 'About Us',   path: '/about' },
   { label: 'Services',   path: '/services' },
   { label: 'Industries', path: '/industries' },
-  { label: 'Our Clients',path: '/clients' },
   { label: 'Contact Us', path: '/contact' },
 ]
 
 const serviceLinks = [
-  { label: 'Torquing & Tensioning', path: '/services#bolt-torquing-tensioning' },
   { label: 'Bolt Torquing', path: '/services#bolt-torquing' },
   { label: 'Bolt Tensioning', path: '/services#bolt-tensioning' },
   { label: 'Pneumatic Cold Cutting', path: '/services#cold-cutting' },
-  { label: 'Flange Management', path: '/services#flange-management' },
+  { label: 'Flange Facing & Serration', path: '/services#flange-facing' },
   { label: 'Hydrotest Services', path: '/services#hydrotest' },
+  { label: 'Flange Management', path: '/services#flange-management' },
 ]
 
 export default function Footer() {
@@ -32,9 +31,9 @@ export default function Footer() {
             Your Trusted Partner for Oilfield Solutions
           </p>
           <div className="flex flex-col xs:flex-row items-center gap-3 sm:gap-4">
-            <a href="tel:+971509552440"
+            <a href="tel:+971586181963"
               className="flex items-center gap-2 text-orange text-xs sm:text-sm hover:text-orange-light transition-colors">
-              <Phone size={13} /> +971 50 955 2440
+              <Phone size={13} /> +971 58 618 1963
             </a>
             <a href="mailto:sales@unicornuae.com"
               className="flex items-center gap-2 text-orange text-xs sm:text-sm hover:text-orange-light transition-colors break-all">
@@ -113,25 +112,16 @@ export default function Footer() {
             <h4 className="text-white font-semibold text-sm uppercase tracking-wider mb-4 pb-2 border-b border-white/10">Contact Us</h4>
             <ul className="space-y-3">
               <li>
-                <div className="flex gap-3">
+                <a href="https://share.google/G9QPpqtBjwa2xxxRh" target="_blank" rel="noopener noreferrer"
+                  className="flex gap-3 text-white/60 text-xs sm:text-sm leading-relaxed hover:text-orange transition-colors">
                   <MapPin size={15} className="text-orange shrink-0 mt-0.5" />
-                  <span className="text-white/60 text-xs sm:text-sm leading-relaxed">
-                    P.O. Box: 778207, 27/A14,<br />
-                    Mussafah South ICAD III,<br />
-                    Abu Dhabi, UAE
-                  </span>
-                </div>
-              </li>
-              <li>
-                <a href="tel:+971509552440"
-                  className="flex items-center gap-3 text-white/60 text-sm hover:text-orange transition-colors">
-                  <Phone size={14} className="text-orange shrink-0" /> +971 50 955 2440
+                  <span>Abu Dhabi, United Arab Emirates</span>
                 </a>
               </li>
               <li>
-                <a href="mailto:abhishek@unicornuae.com"
-                  className="flex items-start gap-3 text-white/60 text-xs sm:text-sm hover:text-orange transition-colors break-all">
-                  <Mail size={14} className="text-orange shrink-0 mt-0.5" /> abhishek@unicornuae.com
+                <a href="tel:+971586181963"
+                  className="flex items-center gap-3 text-white/60 text-sm hover:text-orange transition-colors">
+                  <Phone size={14} className="text-orange shrink-0" /> +971 58 618 1963
                 </a>
               </li>
               <li>

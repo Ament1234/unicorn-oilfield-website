@@ -10,16 +10,15 @@ const navLinks = [
     label: 'Services',
     path: '/services',
     dropdown: [
-      { label: 'Controlled Bolt Torquing & Tensioning', path: '/services#bolt-torquing-tensioning' },
       { label: 'Bolt Torquing', path: '/services#bolt-torquing' },
       { label: 'Bolt Tensioning', path: '/services#bolt-tensioning' },
       { label: 'Pneumatic Cold Cutting Services', path: '/services#cold-cutting' },
-      { label: 'Flange Management', path: '/services#flange-management' },
+      { label: 'Flange Facing and Flange Face Serration', path: '/services#flange-facing' },
       { label: 'Hydrotest Services', path: '/services#hydrotest' },
+      { label: 'Flange Management', path: '/services#flange-management' },
     ],
   },
   { label: 'Industries', path: '/industries' },
-  { label: 'Our Clients', path: '/clients' },
   { label: 'Contact Us', path: '/contact' },
 ]
 

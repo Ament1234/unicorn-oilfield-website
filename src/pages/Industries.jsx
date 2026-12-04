@@ -21,7 +21,7 @@ function PageHero() {
   return (
     <section className="page-hero">
       <div className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: "url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80')" }} />
+        style={{ backgroundImage: "url('/images/ai/mission-engineering.jpg')" }} />
       <div className="absolute inset-0 bg-navy/85" />
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <span className="inline-block text-orange text-xs font-bold uppercase tracking-[0.2em] mb-3 sm:mb-4">Markets &amp; Sectors</span>
