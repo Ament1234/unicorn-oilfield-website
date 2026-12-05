@@ -19,6 +19,7 @@ const navLinks = [
     ],
   },
   { label: 'Industries', path: '/industries' },
+  { label: 'Careers', path: '/careers' },
   { label: 'Contact Us', path: '/contact' },
 ]
 

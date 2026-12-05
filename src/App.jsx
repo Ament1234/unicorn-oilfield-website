@@ -9,6 +9,7 @@ import Home from './pages/Home'
 import About from './pages/About'
 import Services from './pages/Services'
 import Industries from './pages/Industries'
+import Careers from './pages/Careers'
 import Contact from './pages/Contact'
 import './index.css'
 
@@ -33,6 +34,7 @@ function App() {
             <Route path="/about-us" element={<About />} />
             <Route path="/services" element={<Services />} />
             <Route path="/industries" element={<Industries />} />
+            <Route path="/careers" element={<Careers />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/contact-us" element={<Contact />} />
             <Route path="*" element={<Home />} />

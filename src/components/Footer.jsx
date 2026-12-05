@@ -6,6 +6,7 @@ const quickLinks = [
   { label: 'About Us',   path: '/about' },
   { label: 'Services',   path: '/services' },
   { label: 'Industries', path: '/industries' },
+  { label: 'Careers',    path: '/careers' },
   { label: 'Contact Us', path: '/contact' },
 ]
 
