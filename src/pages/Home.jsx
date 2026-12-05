@@ -10,6 +10,7 @@ import {
 import CTA from '../components/CTA'
 import { WhatsAppIcon, WHATSAPP_URL } from '../components/WhatsAppButton'
 import { services } from '../data/services'
+import { getWebpSrcSet } from '../utils/responsiveImage'
 
 /* ─── Animated counter ─────────────────────────────── */
 function Counter({ to, suffix = '', duration = 2 }) {
@@ -61,8 +62,18 @@ function Hero() {
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden">
       <motion.div style={{ y }} className="absolute inset-0 scale-110">
-        <div className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url('/images/ai/hero-offshore.jpg')" }} />
+        <img
+          src="/images/ai/hero-offshore.webp"
+          srcSet={getWebpSrcSet('/images/ai/hero-offshore.webp')}
+          sizes="100vw"
+          alt="Offshore oil and gas production platform"
+          width={1376}
+          height={768}
+          loading="eager"
+          fetchPriority="high"
+          decoding="sync"
+          className="absolute inset-0 w-full h-full object-cover"
+        />
       </motion.div>
       <div className="absolute inset-0 bg-gradient-to-r from-navy-dark/95 via-navy/80 to-navy-dark/45" />
       <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/90 via-navy/30 to-transparent" />
@@ -141,7 +152,14 @@ function Hero() {
               className="lg:col-span-5 hidden lg:block">
               <div className="relative">
                 <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-white/10">
-                  <img src="/images/ai/hero-operations.jpg"
+                  <img src="/images/ai/hero-operations.webp"
+                    srcSet={getWebpSrcSet('/images/ai/hero-operations.webp')}
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    width={1376}
+                    height={768}
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="async"
                     alt="Industrial operations" className="w-full h-72 xl:h-80 object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/80 to-transparent" />
                   <div className="absolute bottom-0 left-0 right-0 p-5">
@@ -153,6 +171,9 @@ function Hero() {
                       <img
                         src="/images/uae-flag.png"
                         alt="UAE Flag"
+                        width={168}
+                        height={90}
+                        loading="eager"
                         className="w-7 h-5 object-cover rounded-[3px] shadow-md border border-white/20 shrink-0"
                       />
                       <p className="text-white font-semibold text-sm">United Arab Emirates</p>
@@ -235,14 +256,22 @@ function CompanyIntro() {
           <Reveal direction="right" delay={0.15}>
             <div className="relative h-72 sm:h-96 lg:h-[520px]">
               <div className="absolute top-0 left-0 right-0 sm:right-8 h-full sm:h-[85%] rounded-2xl overflow-hidden shadow-2xl">
-                <img src="/images/ai/hero-operations.jpg"
-                  alt="Industrial technician" className="w-full h-full object-cover" loading="lazy" />
+                <img src="/images/ai/hero-operations.webp"
+                  srcSet={getWebpSrcSet('/images/ai/hero-operations.webp')}
+                  sizes="(max-width: 1024px) 100vw, 45vw"
+                  width={1376}
+                  height={768}
+                  alt="Industrial technician" className="w-full h-full object-cover" loading="lazy" decoding="async" />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy/30 to-transparent" />
               </div>
               {/* Secondary image hidden on small screens */}
               <div className="absolute bottom-0 right-0 w-40 h-40 sm:w-48 sm:h-48 rounded-2xl overflow-hidden shadow-xl border-4 border-white hidden sm:block">
-                <img src="/images/ai/industrial-flange.jpg"
-                  alt="Industrial flange" className="w-full h-full object-cover" loading="lazy" />
+                <img src="/images/ai/industrial-flange.webp"
+                  srcSet={getWebpSrcSet('/images/ai/industrial-flange.webp')}
+                  sizes="192px"
+                  width={1264}
+                  height={848}
+                  alt="Industrial flange" className="w-full h-full object-cover" loading="lazy" decoding="async" />
               </div>
               {/* Floating card */}
               <motion.div animate={{ y: [0, -10, 0] }}
@@ -321,8 +350,9 @@ function ServicesSection() {
             <Reveal key={service.id} delay={Math.min(i * 0.08, 0.3)}>
               <Link to={`/services#${service.id}`}
                 className="group relative block rounded-2xl overflow-hidden h-72 sm:h-80 shadow-xl">
-                <img src={service.image} alt={service.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" />
+                <img src={service.image} srcSet={getWebpSrcSet(service.image)} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  width={1264} height={848} alt={service.title}
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" decoding="async" />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy-dark via-navy/75 to-navy/15 transition-all duration-500" />
                 <div className="absolute inset-0 bg-orange/0 group-hover:bg-orange/15 transition-all duration-500" />
                 <div className="absolute top-4 right-4 text-white/15 text-5xl sm:text-6xl font-black font-display leading-none group-hover:text-orange/30 transition-colors">
@@ -415,10 +445,10 @@ function WhyChoose() {
 ══════════════════════════════════════════ */
 function IndustriesSection() {
   const industries = [
-    { title: 'Energy &\nHydrocarbons', sub: 'Oil & Gas · Petrochemical · Terminals', image: '/images/ai/mission-engineering.jpg' },
-    { title: 'Power\nGeneration', sub: 'Plants · Utilities · Gas Grids', image: '/images/ai/hero-operations.jpg' },
-    { title: 'Heavy Marine\n& Infrastructure', sub: 'Shipbuilding · Dry Docks · Fabrication', image: '/images/ai/hero-offshore.jpg' },
-    { title: 'Process\nIndustries', sub: 'Fertilizer · Food · Manufacturing', image: '/images/ai/industrial-flange.jpg' },
+    { title: 'Energy &\nHydrocarbons', sub: 'Oil & Gas · Petrochemical · Terminals', image: '/images/ai/mission-engineering.webp' },
+    { title: 'Power\nGeneration', sub: 'Plants · Utilities · Gas Grids', image: '/images/ai/hero-operations.webp' },
+    { title: 'Heavy Marine\n& Infrastructure', sub: 'Shipbuilding · Dry Docks · Fabrication', image: '/images/ai/hero-offshore.webp' },
+    { title: 'Process\nIndustries', sub: 'Fertilizer · Food · Manufacturing', image: '/images/ai/industrial-flange.webp' },
   ]
   return (
     <section className="bg-gray-light py-16 sm:py-24 lg:py-28 px-4 sm:px-6">
@@ -441,8 +471,9 @@ function IndustriesSection() {
           {industries.map((ind, i) => (
             <Reveal key={ind.title} delay={Math.min(i * 0.1, 0.3)}>
               <div className="group relative rounded-2xl overflow-hidden h-56 sm:h-72 lg:h-80 shadow-lg hover:shadow-2xl cursor-pointer">
-                <img src={ind.image} alt={ind.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" />
+                <img src={ind.image} srcSet={getWebpSrcSet(ind.image)} sizes="(max-width: 480px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  width={1376} height={768} alt={ind.title}
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" decoding="async" />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy-dark via-navy/50 to-transparent" />
                 <div className="absolute inset-0 p-4 sm:p-6 flex flex-col justify-end">
                   <h3 className="text-white font-black text-base sm:text-lg font-display leading-tight mb-1 whitespace-pre-line">
@@ -485,8 +516,12 @@ function MissionVision() {
           </div>
         </Reveal>
         <div className="relative overflow-hidden min-h-[300px]">
-          <img src="/images/ai/mission-engineering.jpg"
-            alt="Mission" className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
+          <img src="/images/ai/mission-engineering.webp"
+            srcSet={getWebpSrcSet('/images/ai/mission-engineering.webp')}
+            sizes="(max-width: 768px) 100vw, 50vw"
+            width={1376}
+            height={768}
+            alt="Mission" className="absolute inset-0 w-full h-full object-cover" loading="lazy" decoding="async" />
           <div className="absolute inset-0 bg-navy-dark/85" />
           <Reveal direction="right">
             <div className="relative px-6 sm:px-10 md:px-16 py-14 sm:py-20 flex flex-col justify-center min-h-[300px]">
@@ -510,15 +545,15 @@ function MissionVision() {
 ══════════════════════════════════════════ */
 function ClientsSection() {
   const clients = [
-    { name: 'Target Engineering', logo: '/clients/target.png' },
-    { name: 'Jereh Group', logo: '/clients/jereh.png' },
-    { name: 'Robt Stone (ME)', logo: '/clients/robt-stone.png' },
-    { name: 'Galfar Engineering', logo: '/clients/galfar.png' },
-    { name: 'OGASCO', logo: '/clients/ogasco.png' },
-    { name: 'Archirodon', logo: '/clients/archirodon.png' },
-    { name: 'ACC Construction', logo: '/clients/acc.png' },
-    { name: 'Penta Global', logo: '/clients/penta-global.png' },
-    { name: 'NMDC Energy', logo: '/clients/nmdc.png' },
+    { name: 'Target Engineering', logo: '/clients/target.webp', w: 137, h: 57 },
+    { name: 'Jereh Group', logo: '/clients/jereh.webp', w: 146, h: 66 },
+    { name: 'Robt Stone (ME)', logo: '/clients/robt-stone.webp', w: 145, h: 80 },
+    { name: 'Galfar Engineering', logo: '/clients/galfar.webp', w: 114, h: 99 },
+    { name: 'OGASCO', logo: '/clients/ogasco.webp', w: 176, h: 113 },
+    { name: 'Archirodon', logo: '/clients/archirodon.webp', w: 240, h: 137 },
+    { name: 'ACC Construction', logo: '/clients/acc.webp', w: 344, h: 146 },
+    { name: 'Penta Global', logo: '/clients/penta-global.webp', w: 157, h: 120 },
+    { name: 'NMDC Energy', logo: '/clients/nmdc.webp', w: 190, h: 174 },
   ]
   const marqueeClients = [...clients, ...clients]
 
@@ -552,8 +587,11 @@ function ClientsSection() {
                 <img
                   src={c.logo}
                   alt={c.name}
-                  className="max-h-14 sm:max-h-16 max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                  width={c.w}
+                  height={c.h}
+                  className="max-h-14 sm:max-h-16 max-w-full w-auto object-contain transition-transform duration-300 group-hover:scale-105"
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
             </div>

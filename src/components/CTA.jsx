@@ -1,15 +1,26 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, Phone } from 'lucide-react'
+import { getWebpSrcSet } from '../utils/responsiveImage'
 
 export default function CTA({
   title    = "Looking for Reliable Industrial Service Solutions?",
   subtitle = "Contact us today to discuss your project requirements and discover how we can support your operations.",
-  image    = "/images/ai/hero-operations.jpg",
+  image    = "/images/ai/hero-operations.webp",
 }) {
   return (
     <section className="relative py-20 md:py-28 overflow-hidden">
-      <div className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: `url('${image}')` }} />
+      <img
+        src={image}
+        srcSet={getWebpSrcSet(image)}
+        sizes="100vw"
+        alt=""
+        aria-hidden="true"
+        width={1376}
+        height={768}
+        loading="lazy"
+        decoding="async"
+        className="absolute inset-0 w-full h-full object-cover"
+      />
       <div className="absolute inset-0 bg-navy/85" />
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <span className="inline-block text-orange text-xs font-bold uppercase tracking-[0.2em] mb-4">

@@ -51,8 +51,12 @@ export default function Footer() {
           <div className="sm:col-span-2 lg:col-span-1">
             <Link to="/" className="inline-block mb-4">
               <img
-                src="/logo-white.png"
+                src="/logo-white.webp"
                 alt="Unicorn Oilfield Equipment Sales & Services LLC"
+                width={480}
+                height={160}
+                loading="lazy"
+                decoding="async"
                 className="h-10 sm:h-12 w-auto object-contain"
               />
             </Link>

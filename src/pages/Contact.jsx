@@ -4,6 +4,7 @@ import emailjs from '@emailjs/browser'
 import { Phone, Mail, MapPin, Globe, Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react'
 import SectionTitle from '../components/SectionTitle'
 import { services } from '../data/services'
+import { getWebpSrcSet } from '../utils/responsiveImage'
 
 const EMAILJS_SERVICE_ID  = (import.meta.env.VITE_EMAILJS_SERVICE_ID  || '').trim() || 'YOUR_SERVICE_ID'
 const EMAILJS_TEMPLATE_ID = (import.meta.env.VITE_EMAILJS_TEMPLATE_ID || '').trim() || 'YOUR_TEMPLATE_ID'
@@ -28,8 +29,19 @@ function FadeIn({ children, delay = 0, className = '' }) {
 function PageHero() {
   return (
     <section className="page-hero">
-      <div className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: "url('/images/ai/mission-engineering.jpg')" }} />
+      <img
+        src="/images/ai/mission-engineering.webp"
+        srcSet={getWebpSrcSet('/images/ai/mission-engineering.webp')}
+        sizes="100vw"
+        alt=""
+        aria-hidden="true"
+        width={1376}
+        height={768}
+        loading="eager"
+        fetchPriority="high"
+        decoding="async"
+        className="absolute inset-0 w-full h-full object-cover"
+      />
       <div className="absolute inset-0 bg-gradient-to-r from-navy-dark/95 via-navy/85 to-navy/75" />
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <span className="inline-block text-orange text-xs font-bold uppercase tracking-[0.2em] mb-3 sm:mb-4">Contact Us</span>

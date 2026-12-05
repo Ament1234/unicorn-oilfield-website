@@ -4,6 +4,7 @@ import { motion, useInView } from 'framer-motion'
 import { ArrowRight, ShieldCheck, Star, Users, Lightbulb, CheckCircle2, Award } from 'lucide-react'
 import SectionTitle from '../components/SectionTitle'
 import CTA from '../components/CTA'
+import { getWebpSrcSet } from '../utils/responsiveImage'
 
 function FadeIn({ children, delay = 0, className = '' }) {
   const ref = useRef(null)
@@ -19,8 +20,19 @@ function FadeIn({ children, delay = 0, className = '' }) {
 function PageHero() {
   return (
     <section className="page-hero">
-      <div className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: "url('/images/ai/mission-engineering.jpg')" }} />
+      <img
+        src="/images/ai/mission-engineering.webp"
+        srcSet={getWebpSrcSet('/images/ai/mission-engineering.webp')}
+        sizes="100vw"
+        alt=""
+        aria-hidden="true"
+        width={1376}
+        height={768}
+        loading="eager"
+        fetchPriority="high"
+        decoding="async"
+        className="absolute inset-0 w-full h-full object-cover"
+      />
       <div className="absolute inset-0 bg-navy/85" />
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <span className="inline-block text-orange text-xs font-bold uppercase tracking-[0.2em] mb-3 sm:mb-4">Company Profile</span>
@@ -51,9 +63,15 @@ function WhoWeAre() {
           </FadeIn>
           <FadeIn delay={0.15}>
             <div className="relative mt-6 lg:mt-0">
-              <img src="/images/ai/hero-operations.jpg"
+              <img src="/images/ai/hero-operations.webp"
+                srcSet={getWebpSrcSet('/images/ai/hero-operations.webp')}
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                width={1376}
+                height={768}
                 alt="Unicorn Oilfield operations"
-                className="rounded-2xl shadow-2xl w-full h-64 sm:h-80 md:h-96 lg:h-[400px] object-cover" loading="lazy" />
+                className="rounded-2xl shadow-2xl w-full h-64 sm:h-80 md:h-96 lg:h-[400px] object-cover"
+                loading="lazy"
+                decoding="async" />
               <div className="absolute -bottom-4 -right-4 sm:-bottom-6 sm:-right-6 bg-orange rounded-xl p-4 sm:p-6 shadow-xl">
                 <div className="text-white font-bold text-2xl sm:text-3xl font-display">2020</div>
                 <div className="text-white/80 text-xs sm:text-sm">Year Established</div>

@@ -5,6 +5,7 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import SectionTitle from '../components/SectionTitle'
 import CTA from '../components/CTA'
 import { industries } from '../data/industries'
+import { getWebpSrcSet } from '../utils/responsiveImage'
 
 function FadeIn({ children, delay = 0, className = '' }) {
   const ref = useRef(null)
@@ -20,8 +21,19 @@ function FadeIn({ children, delay = 0, className = '' }) {
 function PageHero() {
   return (
     <section className="page-hero">
-      <div className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: "url('/images/ai/mission-engineering.jpg')" }} />
+      <img
+        src="/images/ai/mission-engineering.webp"
+        srcSet={getWebpSrcSet('/images/ai/mission-engineering.webp')}
+        sizes="100vw"
+        alt=""
+        aria-hidden="true"
+        width={1376}
+        height={768}
+        loading="eager"
+        fetchPriority="high"
+        decoding="async"
+        className="absolute inset-0 w-full h-full object-cover"
+      />
       <div className="absolute inset-0 bg-navy/85" />
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <span className="inline-block text-orange text-xs font-bold uppercase tracking-[0.2em] mb-3 sm:mb-4">Markets &amp; Sectors</span>
@@ -41,8 +53,9 @@ function IndustryCard({ industry, index }) {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
           <FadeIn delay={0.05} className={!isEven ? 'lg:order-2' : ''}>
             <div className="relative rounded-2xl overflow-hidden shadow-2xl group">
-              <img src={industry.image} alt={industry.title}
-                className="w-full h-56 sm:h-72 md:h-80 object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+              <img src={industry.image} srcSet={getWebpSrcSet(industry.image)} sizes="(max-width: 1024px) 100vw, 50vw"
+                width={1376} height={768} alt={industry.title}
+                className="w-full h-56 sm:h-72 md:h-80 object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async" />
               <div className="absolute inset-0 bg-gradient-to-t from-navy/70 via-navy/20 to-transparent" />
               <div className="absolute bottom-5 left-5 sm:bottom-6 sm:left-6">
                 <div className="bg-orange text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded mb-2">

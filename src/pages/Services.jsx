@@ -5,6 +5,7 @@ import { ArrowRight, CheckCircle2, Phone } from 'lucide-react'
 import SectionTitle from '../components/SectionTitle'
 import CTA from '../components/CTA'
 import { services } from '../data/services'
+import { getWebpSrcSet } from '../utils/responsiveImage'
 
 function FadeIn({ children, delay = 0, className = '' }) {
   const ref = useRef(null)
@@ -20,8 +21,19 @@ function FadeIn({ children, delay = 0, className = '' }) {
 function PageHero() {
   return (
     <section className="page-hero">
-      <div className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: "url('/images/ai/industrial-flange.jpg')" }} />
+      <img
+        src="/images/ai/industrial-flange.webp"
+        srcSet={getWebpSrcSet('/images/ai/industrial-flange.webp')}
+        sizes="100vw"
+        alt=""
+        aria-hidden="true"
+        width={1264}
+        height={848}
+        loading="eager"
+        fetchPriority="high"
+        decoding="async"
+        className="absolute inset-0 w-full h-full object-cover"
+      />
       <div className="absolute inset-0 bg-navy/85" />
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <span className="inline-block text-orange text-xs font-bold uppercase tracking-[0.2em] mb-3 sm:mb-4">What We Offer</span>
@@ -59,8 +71,9 @@ function ServiceDetail({ service, index }) {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
           <FadeIn delay={0.1} className={!isEven ? 'lg:order-2' : ''}>
             <div className="relative rounded-2xl overflow-hidden shadow-2xl">
-              <img src={service.image} alt={service.title}
-                className="w-full h-56 sm:h-72 md:h-80 lg:h-96 object-cover" loading="lazy" />
+              <img src={service.image} srcSet={getWebpSrcSet(service.image)} sizes="(max-width: 1024px) 100vw, 50vw"
+                width={1264} height={848} alt={service.title}
+                className="w-full h-56 sm:h-72 md:h-80 lg:h-96 object-cover" loading="lazy" decoding="async" />
               <div className="absolute inset-0 bg-gradient-to-t from-navy/50 to-transparent" />
               <div className="absolute bottom-3 left-4">
                 <span className="bg-navy/80 backdrop-blur text-white text-xs px-3 py-1 rounded">{service.title}</span>

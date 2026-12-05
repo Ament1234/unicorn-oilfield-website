@@ -62,8 +62,13 @@ export default function Header() {
           {/* ── Logo ── */}
           <Link to="/" className="flex items-center group shrink-0 py-1">
             <img
-              src="/logo-white.png"
+              src="/logo-white.webp"
               alt="Unicorn Oilfield Equipment Sales & Services"
+              width={480}
+              height={160}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
               className="h-10 sm:h-12 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
             />
           </Link>
