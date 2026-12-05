@@ -69,7 +69,7 @@ function WhoWeAre() {
 function Journey() {
   const milestones = [
     { year: '2020', title: 'Company Founded',   desc: 'Unicorn Oilfield established in Abu Dhabi, UAE, with a vision to deliver specialized industrial services.' },
-    { year: '2021', title: 'Service Expansion', desc: 'Expanded our service portfolio to include controlled bolt torquing, bolt tensioning, and pneumatic cold cutting.' },
+    { year: '2021', title: 'Service Expansion', desc: 'Expanded our service portfolio to include specialized industrial services such as Bolt Torquing, Bolt Tensioning, Cold Cutting and Beveling, Flange Facing, Flange Face Serration, Hydro Testing, and Flange Management.' },
     { year: '2022', title: 'Market Growth',     desc: 'Strengthened presence in the UAE industrial market, supporting oil & gas and petrochemical clients.' },
     { year: '2023', title: 'GCC Ambition',      desc: 'Developed plans to expand operations across the GCC region with enhanced manpower and equipment capability.' },
     { year: '2024+','title': 'International Reach', desc: 'Continuing to grow our client base and service capabilities across international markets.' },

@@ -174,25 +174,6 @@ function Hero() {
               </div>
             </motion.div>
           </div>
-
-          {/* Stats strip */}
-          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 1.1 }}
-            className="mt-12 sm:mt-20 grid grid-cols-2 md:grid-cols-4 gap-px bg-white/10 rounded-2xl overflow-hidden border border-white/10">
-            {[
-              { value: 2020, suffix: '', label: 'Year Founded' },
-              { value: 6, suffix: '', label: 'Core Services' },
-              { value: 4, suffix: '', label: 'Industries Served' },
-              { value: 100, suffix: '%', label: 'Safety Focused' },
-            ].map((stat) => (
-              <div key={stat.label} className="bg-white/5 backdrop-blur px-4 sm:px-8 py-5 sm:py-6 text-center hover:bg-white/10 transition-colors">
-                <div className="text-2xl sm:text-3xl font-black text-white font-display">
-                  <Counter to={stat.value} suffix={stat.suffix} />
-                </div>
-                <div className="text-white/50 text-[10px] sm:text-xs uppercase tracking-wider mt-1 sm:mt-2">{stat.label}</div>
-              </div>
-            ))}
-          </motion.div>
         </div>
       </motion.div>
 
@@ -506,7 +487,7 @@ function MissionVision() {
         <div className="relative overflow-hidden min-h-[300px]">
           <img src="/images/ai/mission-engineering.jpg"
             alt="Mission" className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
-          <div className="absolute inset-0 bg-navy-dark/88" />
+          <div className="absolute inset-0 bg-navy-dark/85" />
           <Reveal direction="right">
             <div className="relative px-6 sm:px-10 md:px-16 py-14 sm:py-20 flex flex-col justify-center min-h-[300px]">
               <span className="text-orange text-xs font-bold uppercase tracking-[0.25em] mb-4 block">Our Mission</span>

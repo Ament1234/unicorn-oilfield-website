@@ -30,7 +30,7 @@ function PageHero() {
     <section className="page-hero">
       <div className="absolute inset-0 bg-cover bg-center"
         style={{ backgroundImage: "url('/images/ai/mission-engineering.jpg')" }} />
-      <div className="absolute inset-0 bg-navy/88" />
+      <div className="absolute inset-0 bg-gradient-to-r from-navy-dark/95 via-navy/85 to-navy/75" />
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <span className="inline-block text-orange text-xs font-bold uppercase tracking-[0.2em] mb-3 sm:mb-4">Contact Us</span>
         <h1>Let's Discuss Your Next Project</h1>
