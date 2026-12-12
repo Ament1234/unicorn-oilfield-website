@@ -146,6 +146,17 @@ function ContactSection() {
                     <Phone size={20} className="text-orange" />
                   </div>
                   <div>
+                    <div className="text-dark font-semibold text-sm mb-1">Landline</div>
+                    <a href="tel:+97126397678" className="text-gray-text text-sm hover:text-orange transition-colors">
+                      +971-26397678
+                    </a>
+                  </div>
+                </div>
+                <div className="flex gap-3 sm:gap-4">
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-orange/10 rounded-xl flex items-center justify-center shrink-0">
+                    <Phone size={20} className="text-orange" />
+                  </div>
+                  <div>
                     <div className="text-dark font-semibold text-sm mb-1">Phone</div>
                     <a href="tel:+971586181963" className="text-gray-text text-sm hover:text-orange transition-colors">
                       +971 58 618 1963

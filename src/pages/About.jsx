@@ -53,7 +53,7 @@ function WhoWeAre() {
             <SectionTitle tag="Our Story" title="Who We Are" />
             <div className="space-y-4 sm:space-y-5 text-gray-text leading-relaxed text-sm sm:text-base mt-4">
               <p>Unicorn Oilfield Equipment Sales &amp; Services LLC is a UAE-based company specializing in providing skilled technical crews and advanced equipment solutions for the oil, gas, and energy industries. We focus on delivering high-precision bolting and cold cutting services, ensuring safe, efficient, and reliable onsite operations for our clients across diverse industrial sectors.</p>
-              <p>We provide fully equipped Bolt Torquing, Bolt Tensioning, Cold Cutting and Beveling, Flange Facing and Flange Face Serration, Hydro Testing, and Flange Management crews on a rental or service basis. Each crew is mobilized with state-of-the-art tools, certified consumables, and complete safety gear, ready to perform critical shutdown, maintenance, or modification tasks at client sites.</p>
+              <p>We provide fully equipped Bolt Torquing, Bolt Tensioning, Cold Cutting and Beveling, Flange Facing and Serration, Hydro Testing, and Flange Management crews on a rental or service basis. Each crew is mobilized with state-of-the-art tools, certified consumables, and complete safety gear, ready to perform critical shutdown, maintenance, or modification tasks at client sites.</p>
             </div>
             <div className="mt-6 sm:mt-8">
               <Link to="/contact" className="btn-primary w-full sm:w-auto">
@@ -87,7 +87,7 @@ function WhoWeAre() {
 function Journey() {
   const milestones = [
     { year: '2020', title: 'Company Founded',   desc: 'Unicorn Oilfield established in Abu Dhabi, UAE, with a vision to deliver specialized industrial services.' },
-    { year: '2021', title: 'Service Expansion', desc: 'Expanded our service portfolio to include specialized industrial services such as Bolt Torquing, Bolt Tensioning, Cold Cutting and Beveling, Flange Facing, Flange Face Serration, Hydro Testing, and Flange Management.' },
+    { year: '2021', title: 'Service Expansion', desc: 'Expanded our service portfolio to include specialized industrial services such as Bolt Torquing, Bolt Tensioning, Cold Cutting and Beveling, Flange Facing, Serration, Hydro Testing, and Flange Management.' },
     { year: '2022', title: 'Market Growth',     desc: 'Strengthened presence in the UAE industrial market, supporting oil & gas and petrochemical clients.' },
     { year: '2023', title: 'GCC Ambition',      desc: 'Developed plans to expand operations across the GCC region with enhanced manpower and equipment capability.' },
     { year: '2024+','title': 'International Reach', desc: 'Continuing to grow our client base and service capabilities across international markets.' },

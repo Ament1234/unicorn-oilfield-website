@@ -28,7 +28,7 @@ const jobOpenings = [
     title: 'Cold Cutting Technician',
     icon: Zap,
     intro:
-      'We are seeking dedicated professionals for our Cold Cutting Technician position to support Unicorn Oilfield’s on-site pneumatic cold cutting and beveling operations.',
+      'We are seeking dedicated professionals for our Cold Cutting Technician position to support Unicorn Oilfield’s on-site cold cutting and beveling operations.',
   },
 ]
 

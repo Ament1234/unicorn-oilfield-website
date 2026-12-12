@@ -13,7 +13,7 @@ const quickLinks = [
 const serviceLinks = [
   { label: 'Bolt Torquing', path: '/services#bolt-torquing' },
   { label: 'Bolt Tensioning', path: '/services#bolt-tensioning' },
-  { label: 'Pneumatic Cold Cutting', path: '/services#cold-cutting' },
+  { label: 'Cold Cutting', path: '/services#cold-cutting' },
   { label: 'Flange Facing & Serration', path: '/services#flange-facing' },
   { label: 'Hydrotest Services', path: '/services#hydrotest' },
   { label: 'Flange Management', path: '/services#flange-management' },
@@ -121,6 +121,12 @@ export default function Footer() {
                   className="flex gap-3 text-white/60 text-xs sm:text-sm leading-relaxed hover:text-orange transition-colors">
                   <MapPin size={15} className="text-orange shrink-0 mt-0.5" />
                   <span>Abu Dhabi, United Arab Emirates</span>
+                </a>
+              </li>
+              <li>
+                <a href="tel:+97126397678"
+                  className="flex items-center gap-3 text-white/60 text-sm hover:text-orange transition-colors">
+                  <Phone size={14} className="text-orange shrink-0" /> +971-26397678
                 </a>
               </li>
               <li>

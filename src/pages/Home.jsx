@@ -233,7 +233,7 @@ function CompanyIntro() {
               Unicorn Oilfield Equipment Sales &amp; Services LLC is a UAE-based company specializing in providing skilled technical crews and advanced equipment solutions for the oil, gas, and energy industries.
             </p>
             <p className="text-gray-text text-sm sm:text-base leading-relaxed mb-8 sm:mb-10">
-              We focus on delivering Bolt Torquing, Bolt Tensioning, Cold Cutting and Beveling, Flange Facing and Flange Face Serration, Hydro Testing, and Flange Management — ensuring safe, efficient, and reliable onsite operations for our clients across diverse industrial sectors.
+              We focus on delivering Bolt Torquing, Bolt Tensioning, Cold Cutting and Beveling, Flange Facing and Serration, Hydro Testing, and Flange Management — ensuring safe, efficient, and reliable onsite operations for our clients across diverse industrial sectors.
             </p>
             <div className="grid grid-cols-1 xs:grid-cols-2 gap-3 mb-8 sm:mb-10">
               {['Safety-First Culture', 'Technical Excellence', 'Reliable Partnership', 'Fast Mobilisation'].map((v) => (
@@ -302,8 +302,8 @@ function ServiceTicker() {
   const items = [
     'Bolt Torquing',
     'Bolt Tensioning',
-    'Pneumatic Cold Cutting Services',
-    'Flange Facing and Flange Face Serration',
+    'Cold Cutting Services',
+    'Flange Facing and Serration',
     'Hydrotest Services',
     'Flange Management',
   ]
@@ -541,68 +541,6 @@ function MissionVision() {
 }
 
 /* ══════════════════════════════════════════
-   CLIENTS SECTION
-══════════════════════════════════════════ */
-function ClientsSection() {
-  const clients = [
-    { name: 'Target Engineering', logo: '/clients/target.webp', w: 137, h: 57 },
-    { name: 'Jereh Group', logo: '/clients/jereh.webp', w: 146, h: 66 },
-    { name: 'Robt Stone (ME)', logo: '/clients/robt-stone.webp', w: 145, h: 80 },
-    { name: 'Galfar Engineering', logo: '/clients/galfar.webp', w: 114, h: 99 },
-    { name: 'OGASCO', logo: '/clients/ogasco.webp', w: 176, h: 113 },
-    { name: 'Archirodon', logo: '/clients/archirodon.webp', w: 240, h: 137 },
-    { name: 'ACC Construction', logo: '/clients/acc.webp', w: 344, h: 146 },
-    { name: 'Penta Global', logo: '/clients/penta-global.webp', w: 157, h: 120 },
-    { name: 'NMDC Energy', logo: '/clients/nmdc.webp', w: 190, h: 174 },
-  ]
-  const marqueeClients = [...clients, ...clients]
-
-  return (
-    <section className="bg-white py-16 sm:py-24 lg:py-28 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <Reveal className="text-center mb-10 sm:mb-14">
-          <span className="text-orange text-xs font-bold uppercase tracking-[0.25em] mb-4 block">Our Valued Clients</span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-navy font-display mb-4">
-            Trusted by Industry<br />Leaders &amp; EPC Giants
-          </h2>
-          <div className="w-16 h-1 bg-orange mx-auto mb-5" />
-          <p className="text-gray-text text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
-            Delivering precision engineering, bolting solutions, and specialized technical services to leading contractors and energy operators across the UAE and GCC.
-          </p>
-        </Reveal>
-      </div>
-
-      {/* Continuous Right-to-Left Marquee */}
-      <div className="relative w-full overflow-hidden py-4">
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-32 bg-gradient-to-r from-white to-transparent z-10" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-32 bg-gradient-to-l from-white to-transparent z-10" />
-        <motion.div
-          animate={{ x: ['0%', '-50%'] }}
-          transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
-          className="flex w-max"
-        >
-          {marqueeClients.map((c, i) => (
-            <div key={`${c.name}-${i}`} className="px-3 sm:px-4 shrink-0">
-              <div className="group bg-white rounded-xl border border-gray-100 hover:border-orange/30 shadow-sm hover:shadow-lg px-6 py-4 w-44 sm:w-52 h-24 sm:h-28 flex items-center justify-center transition-all duration-300">
-                <img
-                  src={c.logo}
-                  alt={c.name}
-                  width={c.w}
-                  height={c.h}
-                  className="max-h-14 sm:max-h-16 max-w-full w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-            </div>
-          ))}
-        </motion.div>
-      </div>
-    </section>
-  )
-}
-
-/* ══════════════════════════════════════════
    CONTACT STRIP
 ══════════════════════════════════════════ */
 function ContactStrip() {
@@ -656,7 +594,6 @@ export default function Home() {
       <WhyChoose />
       <IndustriesSection />
       <MissionVision />
-      <ClientsSection />
       <ContactStrip />
       <CTA />
     </>

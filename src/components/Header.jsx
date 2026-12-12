@@ -12,8 +12,8 @@ const navLinks = [
     dropdown: [
       { label: 'Bolt Torquing', path: '/services#bolt-torquing' },
       { label: 'Bolt Tensioning', path: '/services#bolt-tensioning' },
-      { label: 'Pneumatic Cold Cutting Services', path: '/services#cold-cutting' },
-      { label: 'Flange Facing and Flange Face Serration', path: '/services#flange-facing' },
+      { label: 'Cold Cutting Services', path: '/services#cold-cutting' },
+      { label: 'Flange Facing and Serration', path: '/services#flange-facing' },
       { label: 'Hydrotest Services', path: '/services#hydrotest' },
       { label: 'Flange Management', path: '/services#flange-management' },
     ],
