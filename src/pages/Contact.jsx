@@ -1,7 +1,7 @@
 import { useRef, useState, useEffect } from 'react'
 import { motion, useInView } from 'framer-motion'
 import emailjs from '@emailjs/browser'
-import { Phone, Mail, MapPin, Globe, Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react'
+import { Phone, Mail, MapPin, Linkedin, Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react'
 import SectionTitle from '../components/SectionTitle'
 import { services } from '../data/services'
 import { getWebpSrcSet } from '../utils/responsiveImage'
@@ -176,13 +176,13 @@ function ContactSection() {
                 </div>
                 <div className="flex gap-3 sm:gap-4">
                   <div className="w-10 h-10 sm:w-12 sm:h-12 bg-orange/10 rounded-xl flex items-center justify-center shrink-0">
-                    <Globe size={20} className="text-orange" />
+                    <Linkedin size={20} className="text-orange" />
                   </div>
                   <div>
-                    <div className="text-dark font-semibold text-sm mb-1">Website</div>
-                    <a href="https://www.unicornuae.com" target="_blank" rel="noopener noreferrer"
-                      className="text-gray-text text-sm hover:text-orange transition-colors">
-                      www.unicornuae.com
+                    <div className="text-dark font-semibold text-sm mb-1">LinkedIn</div>
+                    <a href="https://www.linkedin.com/company/unicorn-oilfield-/" target="_blank" rel="noopener noreferrer"
+                      className="text-gray-text text-xs sm:text-sm hover:text-orange transition-colors break-all">
+                      linkedin.com/company/unicorn-oilfield-
                     </a>
                   </div>
                 </div>

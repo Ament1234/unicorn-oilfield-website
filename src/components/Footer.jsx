@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Phone, Mail, MapPin, Globe, ArrowRight, Linkedin, Facebook, Instagram } from 'lucide-react'
+import { Phone, Mail, MapPin, Globe, ArrowRight, Linkedin } from 'lucide-react'
 
 const quickLinks = [
   { label: 'Home',        path: '/' },
@@ -65,17 +65,9 @@ export default function Footer() {
               Delivering reliable, safe, and precision-driven industrial solutions for the Oil &amp; Gas, Energy, Petrochemical, and Industrial sectors since 2020.
             </p>
             <div className="flex items-center gap-3">
-              <a href="#" aria-label="LinkedIn"
+              <a href="https://www.linkedin.com/company/unicorn-oilfield-/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
                 className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-orange transition-colors">
                 <Linkedin size={16} />
-              </a>
-              <a href="#" aria-label="Facebook"
-                className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-orange transition-colors">
-                <Facebook size={16} />
-              </a>
-              <a href="#" aria-label="Instagram"
-                className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-orange transition-colors">
-                <Instagram size={16} />
               </a>
             </div>
           </div>
